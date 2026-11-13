@@ -31,6 +31,7 @@
   - [Box plot](#box-plot)
   - [Radar plot](#radar-plot)
   - [Line plot](#line-plot)
+- [Experimental technical bars](#experimental-technical-bars)
 - [Project structure](#project-structure)
 
 ## Documentation and examples
@@ -232,6 +233,53 @@ Example data: [ROC](https://github.com/inab/oeb-widgets-graphs/blob/main/src/dem
 [precision-recall](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/LINEPLOT_PRECISION_RECALL.json)
 
 <img width="500" height="400" alt="Line plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/25e27732a42364a677df669c70f1512d5058e7d3/docs/assets/videos/line-plot-new.gif?raw=true" />
+
+## Experimental technical bars
+
+The **Experimental: technical bars** tab in `npm run dev` is a demo-only
+prototype, not a supported package widget. Its format and behaviour may change.
+It uses synthetic values, not the measurements in the
+[technical-metrics mapping spreadsheet](https://docs.google.com/spreadsheets/d/1EeeKs3kOX0G0Xedxuu6kp9YFeAJzOyXpN2ZhRIiwCEE/edit?gid=996761434#gid=996761434).
+
+Select one metric to compare tools across execution setups such as Galaxy FR,
+Galaxy EU, Nextflow + Conda and Nextflow + Singularity. The legend and table
+identify both setup and measurement source; Treecript is represented as a
+source within a Nextflow setup, not as a separate workflow manager. Bars use
+the selected metric's original unit and a zero baseline. Missing values are
+shown as `--`, never zero.
+
+The example deliberately keeps source-specific metrics separate until their
+definitions and measurement scopes have been verified:
+
+| Metric | Treatment in the prototype |
+| --- | --- |
+| Galaxy runtime, Nextflow realtime, Nextflow duration | Separate timing metrics; do not assume they measure the same interval. |
+| Galaxy memory allocated | Separate from memory actually used. |
+| Galaxy maximum memory recorded, Nextflow peak RSS | Separate until measurement scope and units are verified. The spreadsheet's Galaxy FR rows do not list maximum memory. |
+| Nextflow CPU, rchar, wchar | Separate metrics; verify CPU percentage conventions and counter definitions. Do not assume rchar/wchar are physical disk I/O. |
+| Treecript time | Synthetic placeholder only; Treecript field names and mappings still need verification. |
+
+The sample's CPU percentage uses 100% per core. Real inputs must use
+consistent units and measurement definitions within a metric. The widget does
+not convert units or automatically establish equivalence between sources.
+Setup time, cached environments, hardware, software versions, input data and
+the measured task can affect results. Compare like-for-like runs and record
+these details before drawing conclusions.
+
+Each [synthetic example record](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/AGGREGATED_BARPLOT.json)
+contains a tool `label`, `execution_setup`, `measurement_source`, `workflow`,
+`run_context`, `metric_id` and one finite `values[0].v`. The workflow identifies
+the analysis or workload, not its execution platform. There is no workflow
+selector: one dataset must describe one workflow. The `run_context` identifies
+the specific workflow variant or run and is shown on hover.
+
+For now, only one value per tool, setup, source and metric is accepted.
+Repeated runs or variants of a shared step must be separated into datasets;
+they are not silently combined. This prototype does not compute summaries or
+display uncertainty: provide no `e` value (or `e: 0`). Metric definitions
+need a unique `metric_id` and `title`, with optional `unit` and `description`.
+Assign the same metric ID across sources only after confirming equivalent
+meaning, scope and units.
 
 ## Project structure
 

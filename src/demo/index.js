@@ -2,6 +2,7 @@ import {html, css, LitElement} from 'lit';
 import { Task } from '@lit/task';
 
 import { WidgetElement } from '../widget-element.js';
+import '../aggregated-bar-plot.js';
 import { OebLoader } from '../oeb-loader.js';
 import { fetchDataInfo } from '../utils.js';
 
@@ -34,6 +35,9 @@ export default class WidgetTest extends LitElement {
             { label: 'Standard', file: 'RADARPLOT.json', description: 'Raw values, no normalization (metrics on similar scales).' },
             { label: 'Technical (normalized)', file: 'RADARPLOT_TECHNICAL.json', description: 'Per-axis 0-1 normalization with log scale for RAM, runtime, I/O and throughput.' },
         ] },
+        { label: 'Experimental: technical bars', description: 'Work in progress: compare execution setups and measurement sources.', samples: [
+            { label: 'Synthetic example', file: 'AGGREGATED_BARPLOT.json', description: 'Values are invented; source-specific metrics are kept separate until their definitions are verified.' },
+        ] },
     ];
 
     static properties = {
@@ -63,6 +67,8 @@ export default class WidgetTest extends LitElement {
             type = 'line-plot'
         } else if(visualization.representations && visualization.representations[0].type && visualization.representations[0].type === 'radar-plot') {
             type = 'radar-plot'
+        } else if(visualization.representations && visualization.representations[0].type === 'aggregated-bar-plot') {
+            type = 'aggregated-bar-plot'
         }
 
         if(type == 'radar-plot') {
@@ -156,6 +162,8 @@ export default class WidgetTest extends LitElement {
             };
             dataObj = data;
 
+        } else if(type === 'aggregated-bar-plot') {
+            dataObj = data;
         } else if(type === 'line-plot') {
             dataObj.inline_data.challenge_participants = data.inline_data.challenge_participants;
 
@@ -223,7 +231,9 @@ export default class WidgetTest extends LitElement {
                     initial: () => html`<oeb-loader></oeb-loader>`,
                     pending: () => html`<oeb-loader></oeb-loader>`,
                     complete: ( dataResult ) =>{
-                        return html`
+                        return this.visualizationType === 'aggregated-bar-plot'
+                            ? html`<aggregated-bar-plot .data=${JSON.parse(dataResult)}></aggregated-bar-plot>`
+                            : html`
                             <widget-element
                                 data = ${ dataResult }
                                 type = ${ this.visualizationType }>
