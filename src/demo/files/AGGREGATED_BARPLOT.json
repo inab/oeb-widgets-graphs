@@ -1,64 +1,46 @@
 {
+  "_id": "SYNTHETIC_TECHNICAL_EXAMPLE",
+  "dates": { "modification": "2024-01-01T00:00:00Z" },
   "series_type": "aggregation-data-series",
   "challenge_participants": [
-    { "label": "FastQC", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "GALAXY_RUNTIME", "values": [{ "v": 20 }] },
-    { "label": "Falco", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "GALAXY_RUNTIME", "values": [{ "v": 15 }] },
-    { "label": "FastQC", "execution_setup": "Galaxy EU", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "GALAXY_RUNTIME", "values": [{ "v": 25 }] },
-    { "label": "Falco", "execution_setup": "Galaxy EU", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "GALAXY_RUNTIME", "values": [{ "v": 18 }] },
+    { "label": "FastQC", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "PEAK_RAM", "values": [{ "v": 350 }] },
+    { "label": "FastQC", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "CPU_MEAN", "values": [{ "v": 95 }] },
+    { "label": "FastQC", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "RUNTIME", "values": [{ "v": 120 }] },
+    { "label": "FastQC", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "DISK_IO", "values": [{ "v": 800 }] },
+    { "label": "FastQC", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "ACCURACY", "values": [{ "v": 0.91 }] },
+    { "label": "FastQC", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "THROUGHPUT", "values": [{ "v": 52000 }] },
 
-    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_REALTIME", "values": [{ "v": 9 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_REALTIME", "values": [{ "v": 2 }] },
-    { "label": "FastQC", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_REALTIME", "values": [{ "v": 7 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_REALTIME", "values": [{ "v": 3 }] },
+    { "label": "Falco", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "PEAK_RAM", "values": [{ "v": 90 }] },
+    { "label": "Falco", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "CPU_MEAN", "values": [{ "v": 40 }] },
+    { "label": "Falco", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "RUNTIME", "values": [{ "v": 240 }] },
+    { "label": "Falco", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "DISK_IO", "values": [{ "v": 150 }] },
+    { "label": "Falco", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "ACCURACY", "values": [{ "v": 0.85 }] },
+    { "label": "Falco", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "THROUGHPUT", "values": [{ "v": 15000 }] },
 
-    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_DURATION", "values": [{ "v": 35 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_DURATION", "values": [{ "v": 34 }] },
-    { "label": "FastQC", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_DURATION", "values": [{ "v": 32 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_DURATION", "values": [{ "v": 33 }] },
+    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "PEAK_RAM", "values": [{ "v": 2800 }] },
+    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "CPU_MEAN", "values": [{ "v": 150 }] },
+    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "RUNTIME", "values": [{ "v": 600 }] },
+    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "DISK_IO", "values": [{ "v": 3000 }] },
+    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "ACCURACY", "values": [{ "v": 0.88 }] },
+    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "THROUGHPUT", "values": [{ "v": 9000 }] },
 
-    { "label": "FastQC", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "GALAXY_ALLOCATED_MEMORY", "values": [{ "v": 8000 }] },
-    { "label": "Falco", "execution_setup": "Galaxy FR", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "GALAXY_ALLOCATED_MEMORY", "values": [{ "v": 4000 }] },
-    { "label": "FastQC", "execution_setup": "Galaxy EU", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "GALAXY_ALLOCATED_MEMORY", "values": [{ "v": 6000 }] },
-    { "label": "Falco", "execution_setup": "Galaxy EU", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "GALAXY_ALLOCATED_MEMORY", "values": [{ "v": 5000 }] },
-    { "label": "FastQC", "execution_setup": "Galaxy EU", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "GALAXY_MAX_MEMORY", "values": [{ "v": 350 }] },
-    { "label": "Falco", "execution_setup": "Galaxy EU", "measurement_source": "Galaxy", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "GALAXY_MAX_MEMORY", "values": [{ "v": 250 }] },
-
-    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_PEAK_RSS", "values": [{ "v": 300 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_PEAK_RSS", "values": [{ "v": 20 }] },
-    { "label": "FastQC", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_PEAK_RSS", "values": [{ "v": 320 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_PEAK_RSS", "values": [{ "v": 15 }] },
-
-    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_CPU", "values": [{ "v": 95 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_CPU", "values": [{ "v": 85 }] },
-    { "label": "FastQC", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_CPU", "values": [{ "v": 110 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_CPU", "values": [{ "v": 90 }] },
-
-    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_RCHAR", "values": [{ "v": 15 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_RCHAR", "values": [{ "v": 4 }] },
-    { "label": "FastQC", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_RCHAR", "values": [{ "v": 16 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_RCHAR", "values": [{ "v": 5 }] },
-    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_WCHAR", "values": [{ "v": 2 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_WCHAR", "values": [{ "v": 0.1 }] },
-    { "label": "FastQC", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "NEXTFLOW_WCHAR", "values": [{ "v": 3 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Singularity", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "NEXTFLOW_WCHAR", "values": [{ "v": 0.2 }] },
-
-    { "label": "FastQC", "execution_setup": "Nextflow + Conda", "measurement_source": "Treecript", "workflow": "Quality control", "run_context": "FastQC workflow", "metric_id": "TREECRIPT_TIME", "values": [{ "v": 8 }] },
-    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Treecript", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "TREECRIPT_TIME", "values": [{ "v": 3 }] }
+    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "PEAK_RAM", "values": [{ "v": 12000 }] },
+    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "CPU_MEAN", "values": [{ "v": 380 }] },
+    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "RUNTIME", "values": [{ "v": 45 }] },
+    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "DISK_IO", "values": [{ "v": 25000 }] },
+    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "ACCURACY", "values": [{ "v": 0.93 }] },
+    { "label": "Falco", "execution_setup": "Nextflow + Conda", "measurement_source": "Nextflow trace", "workflow": "Quality control", "run_context": "Falco workflow", "metric_id": "THROUGHPUT", "values": [{ "v": 310000 }] }
   ],
   "visualization": {
     "representations": [{
-      "type": "aggregated-bar-plot",
+      "type": "technical-raw-plot",
       "metrics_series": [
-        { "metric_id": "GALAXY_RUNTIME", "title": "Galaxy runtime", "unit": "s", "description": "Reported by Galaxy. Its relationship to Nextflow timing fields needs verification." },
-        { "metric_id": "NEXTFLOW_REALTIME", "title": "Nextflow realtime", "unit": "s", "description": "Nextflow trace realtime, kept separate from Galaxy runtime and Nextflow duration." },
-        { "metric_id": "NEXTFLOW_DURATION", "title": "Nextflow duration", "unit": "s", "description": "Nextflow trace duration, kept separate from realtime and overall workflow duration." },
-        { "metric_id": "GALAXY_ALLOCATED_MEMORY", "title": "Galaxy allocated memory", "unit": "MB", "description": "Allocated memory is not the same as actual peak memory usage." },
-        { "metric_id": "GALAXY_MAX_MEMORY", "title": "Galaxy maximum memory recorded", "unit": "MB", "description": "Kept separate from Nextflow peak RSS until their measurement scopes are verified." },
-        { "metric_id": "NEXTFLOW_PEAK_RSS", "title": "Nextflow peak RSS", "unit": "MB", "description": "Nextflow trace peak resident memory; check measurement scope before comparing sources." },
-        { "metric_id": "NEXTFLOW_CPU", "title": "Nextflow CPU usage", "unit": "%", "description": "Synthetic example uses 100% per core; verify the convention and sampling in real data." },
-        { "metric_id": "NEXTFLOW_RCHAR", "title": "Nextflow rchar", "unit": "MB", "description": "Nextflow trace rchar; do not assume it measures physical disk reads." },
-        { "metric_id": "NEXTFLOW_WCHAR", "title": "Nextflow wchar", "unit": "MB", "description": "Nextflow trace wchar; do not assume it measures physical disk writes." },
-        { "metric_id": "TREECRIPT_TIME", "title": "Treecript time (illustrative)", "unit": "s", "description": "Synthetic placeholder only; Treecript metric names and mappings still require verification." }
+        { "metric_id": "PEAK_RAM", "title": "Peak RAM usage", "optimization": "minimize", "scale": "log", "unit": "MB" },
+        { "metric_id": "CPU_MEAN", "title": "Mean CPU usage", "optimization": "minimize", "scale": "linear", "unit": "%", "min": 0, "max": 800 },
+        { "metric_id": "RUNTIME", "title": "Wall-clock runtime", "optimization": "minimize", "scale": "log", "unit": "s" },
+        { "metric_id": "DISK_IO", "title": "Disk I/O", "optimization": "minimize", "scale": "log", "unit": "MB" },
+        { "metric_id": "ACCURACY", "title": "Accuracy (illustrative)", "optimization": "maximize", "scale": "linear", "min": 0, "max": 1 },
+        { "metric_id": "THROUGHPUT", "title": "Throughput", "optimization": "maximize", "scale": "log", "unit": "reads/s" }
       ]
     }]
   }
