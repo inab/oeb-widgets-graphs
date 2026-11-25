@@ -1,5 +1,6 @@
 {
   "series_type": "aggregation-data-series",
+  "dates": { "modification": "2024-01-01T00:00:00Z" },
   "challenge_participants": [
     {
       "label": "Tool_A",

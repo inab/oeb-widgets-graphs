@@ -1,4 +1,4 @@
-import { html, LitElement } from 'lit';
+import { css, html, LitElement } from 'lit';
 import Plotly from 'plotly.js-dist'
 import { plotlyStyles } from "./plotly-styles.js";
 import { graphStyles } from './graph-styles.js';
@@ -7,6 +7,7 @@ import { jsPDF } from 'jspdf';
 import { autoTable } from 'jspdf-autotable';
 import html2canvas from 'html2canvas';
 import { Tooltip } from './ui-tooltip.js';
+import { limitedBarWidth } from './bar-sizing.js';
 
 const GRAPH_CONFIG = {
     displayModeBar: false,
@@ -19,7 +20,12 @@ export class BarPlot extends LitElement {
     static get styles() {
         return [
             plotlyStyles,
-            graphStyles
+            graphStyles,
+            css`
+                .bar-chart-scroll { overflow-x: auto; }
+                #bar-chart { width: 100%; }
+                .bar-plot .info-table { padding-top: 20px; }
+            `
         ];
     }
 
@@ -49,6 +55,8 @@ export class BarPlot extends LitElement {
         this.sortTextRaw = 'Return To Raw Results';
         this.isOptimal = false;
         this.isDownloading = false;
+        this.barResizeObserver = new ResizeObserver(() => this.resizeLimitedBars());
+        this.onAfterPlot = () => this.updateParticipantLabelTitles();
     }
 
     attributeChangedCallback(name, oldVal, newVal) {
@@ -60,6 +68,7 @@ export class BarPlot extends LitElement {
         this.graphDiv = this.shadowRoot.querySelector('#bar-chart');
         this.todoDownload = this.shadowRoot.querySelector('#todownload');
         this.chartCapture = this.shadowRoot.querySelector('#chartCapture');
+        this.barResizeObserver.observe(this.graphDiv);
         if (changedProperties.has('data') || !this.graphDiv.data) {
             this.myPlot = Plotly.newPlot(this.graphDiv, [], this.layout, { displayModeBar: false, responsive: true, hovermode: false });
             this.renderChart();
@@ -89,6 +98,9 @@ export class BarPlot extends LitElement {
                     color: colors
                 }
             };
+            const singleParticipant = this.x.length === 1;
+            if (this.x.length <= 2) initialTrace.width = this.limitedBarWidth();
+            const tickLabels = this.x.map(label => label.length > 32 ? `${label.slice(0, 29)}...` : label);
 
             this.layout = {
                 title: '',
@@ -106,8 +118,13 @@ export class BarPlot extends LitElement {
                         }
                     },
                     fixedrange: true,
+                    ...(singleParticipant ? { range: [-0.5, 0.5] } : {}),
+                    tickmode: 'array',
+                    tickvals: this.x,
+                    ticktext: tickLabels,
                     tickangle: -45,
-                    tickfont: { size: 16 }
+                    tickfont: { size: 16 },
+                    automargin: true
                 },
                 yaxis: {
                     title: {
@@ -133,12 +150,17 @@ export class BarPlot extends LitElement {
             }
 
             this.repaintGraphHover();
-            Plotly.newPlot(this.graphDiv, [initialTrace], this.layout, GRAPH_CONFIG);
+            Plotly.newPlot(this.graphDiv, [initialTrace], this.layout, GRAPH_CONFIG).then(chart => {
+                chart.removeListener('plotly_afterplot', this.onAfterPlot);
+                chart.on('plotly_afterplot', this.onAfterPlot);
+                this.updateParticipantLabelTitles();
+            });
         }
     }
 
     connectedCallback() {
         super.connectedCallback();
+        if (this.graphDiv) this.barResizeObserver.observe(this.graphDiv);
 
         this.datasetModDate = this.data.dates.modification;
 
@@ -157,6 +179,37 @@ export class BarPlot extends LitElement {
                     easing: 'ease-in-out'
                 }
             });
+        });
+    }
+
+    disconnectedCallback() {
+        this.barResizeObserver.disconnect();
+        super.disconnectedCallback();
+    }
+
+    limitedBarWidth() {
+        return limitedBarWidth(this.graphDiv.clientWidth, 100, this.x.length);
+    }
+
+    resizeLimitedBars() {
+        const count = this.data?.inline_data?.challenge_participants?.length;
+        if (!count || count > 2 || !this.graphDiv?.data?.length) return;
+        const width = this.limitedBarWidth();
+        if (this.graphDiv.data[0].width !== width) Plotly.restyle(this.graphDiv, { width }, [0]);
+    }
+
+    updateParticipantLabelTitles() {
+        const categories = this.graphDiv._fullLayout?.xaxis?._categories ?? [];
+        this.graphDiv.querySelectorAll('.xtick').forEach(tick => {
+            const text = tick.querySelector('text');
+            const label = categories[tick.__data__?.x];
+            if (!text || label === undefined) return;
+            text.querySelector('title')?.remove();
+            const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+            title.textContent = label;
+            text.append(title);
+            text.setAttribute('aria-label', label);
+            text.style.pointerEvents = 'all';
         });
     }
 
@@ -803,7 +856,9 @@ export class BarPlot extends LitElement {
                 </div>
                 <div class="graph-row" id="todownload">
                     <div class=${ this.sorted ? 'col-8': 'col-12' } id="chartCapture">
-                        <div class="chart" id="bar-chart"></div>
+                        <div class="bar-chart-scroll">
+                            <div class="chart" id="bar-chart" style=${`min-width: ${Math.max(0, (this.data?.inline_data?.challenge_participants?.length ?? 0) * 38 + 100)}px`}></div>
+                        </div>
                         <div class="info-table">
                             <table class="custom-table">
                                 <tbody>

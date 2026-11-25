@@ -10,6 +10,7 @@ import pf from 'pareto-frontier';
 import * as statistics from 'simple-statistics'
 import { Tooltip } from './ui-tooltip.js';
 import clusterMaker from 'clusters';
+import { hideParticipantLimitTooltip, radarMetricTooltipStyles, showParticipantLimitTooltip } from './radar-interactions.js';
 
 const GRAPH_CONFIG = {
     displayModeBar: false,
@@ -21,7 +22,8 @@ export class ScatterPlot extends LitElement {
     static get styles() {
         return [
             plotlyStyles,
-            graphStyles
+            graphStyles,
+            radarMetricTooltipStyles
         ];
     }
 
@@ -75,13 +77,15 @@ export class ScatterPlot extends LitElement {
         };
         this.dataInline = {};
         this.isDownloading = false;
+        this.compactLegend = null;
+        this.legendResizeObserver = new ResizeObserver(() => this.resizeLegend());
         this.onLegendClick = (event) => {
             const traceIndex = event.curveNumber;
             if (traceIndex === 0) {
                 return false;
             }
             if (traceIndex > 1) {
-                if (this.updatePlotOnSelection(traceIndex) !== false) {
+                if (this.updatePlotOnSelection(traceIndex, event.event?.target ?? this.graphDiv) !== false) {
                     this.toggleTraceVisibility(traceIndex);
                 }
                 return false;
@@ -141,20 +145,45 @@ export class ScatterPlot extends LitElement {
 
     // Margin and legend shared by every layout of the chart.
     getChartFrame() {
+        const compact = this.graphDiv && this.graphDiv.clientWidth < 600;
         return {
-            margin: { l: 60, r: 30, t: 0, b: 10, pad: 4 },
+            margin: { l: 60, r: 30, t: 0, b: compact ? 200 : 10, pad: 4 },
             legend: {
                 orientation: 'h',
                 x: 0,
-                y: -0.2,
-                xref: 'paper',
-                yref: 'paper',
+                y: compact ? 0 : -0.2,
+                xref: compact ? 'container' : 'paper',
+                yref: compact ? 'container' : 'paper',
+                ...(compact ? { yanchor: 'bottom', maxheight: 0.23 } : {}),
                 font: {
-                    size: 16,
+                    size: compact ? 12 : 16,
                 },
                 itemdoubleclick: false,
             },
         };
+    }
+
+    resizeLegend() {
+        if (!this.graphDiv?._fullLayout) return;
+        const compact = this.graphDiv.clientWidth < 600;
+        if (compact === this.compactLegend) return;
+        this.compactLegend = compact;
+        const frame = this.getChartFrame();
+        Object.assign(this.layout, frame);
+        Plotly.relayout(this.graphDiv, {
+            margin: frame.margin,
+            legend: { ...frame.legend, yanchor: compact ? 'bottom' : 'top', maxheight: compact ? 0.23 : 0 },
+        });
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        if (this.graphDiv) this.legendResizeObserver.observe(this.graphDiv);
+    }
+
+    disconnectedCallback() {
+        this.legendResizeObserver.disconnect();
+        super.disconnectedCallback();
     }
 
     attributeChangedCallback(name, oldVal, newVal) {
@@ -164,6 +193,7 @@ export class ScatterPlot extends LitElement {
 
     updated(changedProperties) {
         this.graphDiv = this.shadowRoot.querySelector('#scatter-chart');
+        this.legendResizeObserver.observe(this.graphDiv);
         this.todoDownload = this.shadowRoot.querySelector('#todownload');
         this.chartCapture = this.shadowRoot.querySelector('#chartCapture');
         this.benchmarkingTable = this.shadowRoot.querySelector('#benchmarkingTable');
@@ -282,6 +312,8 @@ export class ScatterPlot extends LitElement {
         }
 
         Plotly.newPlot(this.graphDiv, traces, layout, GRAPH_CONFIG).then((gd) => {
+            this.compactLegend = null;
+            this.resizeLegend();
             // Animate traces from opacity 0 to 1
             Plotly.animate(gd, {
                 data: traces.map((trace, index) => ({
@@ -342,7 +374,7 @@ export class ScatterPlot extends LitElement {
     }
 
     // Update the graph based on the selected trace
-    updatePlotOnSelection(traceIndex) {
+    updatePlotOnSelection(traceIndex, anchor) {
         traceIndex = traceIndex - 2;
 
         const toolHidden = this.dataPoints[traceIndex].hidden;
@@ -351,14 +383,16 @@ export class ScatterPlot extends LitElement {
             const visibleTools = this.dataPoints.filter((tool) => !tool.hidden);
             const minimum = this.viewKmeans ? 4 : 1;
             if (visibleTools.length <= minimum) {
-                this.selectionNotice = this.viewKmeans
+                const message = this.viewKmeans
                     ? 'K-means requires at least four visible participants.'
                     : 'At least one participant must remain visible.';
+                showParticipantLimitTooltip(this.shadowRoot.querySelector('#participant-limit-tooltip'), anchor, message);
                 return false;
             }
         }
 
         this.selectionNotice = '';
+        hideParticipantLimitTooltip(this.shadowRoot.querySelector('#participant-limit-tooltip'));
         this.dataPoints[traceIndex].hidden = !toolHidden;
 
         const updatedVisibleTools = this.dataPoints.filter((tool) => !tool.hidden);
@@ -1254,9 +1288,9 @@ export class ScatterPlot extends LitElement {
     }
 
     // Handle the click on the table row
-    handleTableRowClick(index) {
+    handleTableRowClick(index, anchor) {
         const traceIndex = index + 2; // Adjust the index
-        if (this.updatePlotOnSelection(traceIndex) !== false) {
+        if (this.updatePlotOnSelection(traceIndex, anchor) !== false) {
             this.toggleTraceVisibility(traceIndex);
         }
     }
@@ -1775,6 +1809,7 @@ export class ScatterPlot extends LitElement {
                 <div class="graph-row" id="todownload">
                     <div class=${ this.sorted ? 'col-8': 'col-12' } id="chartCapture">
                         <div class="chart" id="scatter-chart"></div>
+                        <div id="participant-limit-tooltip" class="radar-metric-tooltip" role="tooltip" aria-live="polite" hidden></div>
                         <div class="info-table">
                             <table class="custom-table">
                                 <tbody>
@@ -1814,7 +1849,7 @@ export class ScatterPlot extends LitElement {
                                         ${ this.showAdditionalTable ? html`
                                             ${ this.quartileDataArray.map((quartile, index) => html`
                                                 <tr>
-                                                    <td class="toolColumn" @click="${() => this.handleTableRowClick(index) }">
+                                                    <td class="toolColumn" @click="${event => this.handleTableRowClick(index, event.currentTarget) }">
                                                         <div class="color-box" style="background-color: ${ this.markerColors[index % this.markerColors.length] }"></div>
                                                         <span>${ quartile.tool_id }</span>
                                                     </td>

@@ -6,6 +6,7 @@ import { oebIcon, isBSC } from './utils';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Tooltip } from './ui-tooltip.js';
+import { hideParticipantLimitTooltip, radarMetricTooltipStyles, showParticipantLimitTooltip } from './radar-interactions.js';
 
 const GRAPH_CONFIG = {
     displayModeBar: false,
@@ -17,7 +18,8 @@ export class BoxPlot extends LitElement {
     static get styles() {
         return [
             plotlyStyles,
-            graphStyles
+            graphStyles,
+            radarMetricTooltipStyles
         ];
     }
 
@@ -32,7 +34,6 @@ export class BoxPlot extends LitElement {
         orientation: 'v',
         graphStyleSelected: 'empty',
         isDownloading: false,
-        selectionNotice: { state: true },
     };
 
     constructor() {
@@ -82,9 +83,8 @@ export class BoxPlot extends LitElement {
             showlegend: true,
         };
         this.isDownloading = false;
-        this.selectionNotice = '';
         this.onLegendClick = (event) => {
-            this.toggleParticipant(event.curveNumber);
+            this.toggleParticipant(event.curveNumber, event.event?.target ?? this.graphDiv);
             return false;
         };
     }
@@ -101,7 +101,7 @@ export class BoxPlot extends LitElement {
         this.tableColumn = this.shadowRoot.querySelector('#table-column');
         this.benchmarkingTable = this.shadowRoot.querySelector('#benchmarkingTable');
         if (changedProperties.size && [...changedProperties.keys()].every(
-            property => property === 'selectionNotice' || property === 'tracesTable'
+            property => property === 'tracesTable'
         )) {
             return;
         }
@@ -310,18 +310,18 @@ export class BoxPlot extends LitElement {
         this.repaintGraph(data);
     }
 
-    handleTableRowClick(index) {
-        this.toggleParticipant(index);
+    handleTableRowClick(index, anchor) {
+        this.toggleParticipant(index, anchor);
     }
 
-    toggleParticipant(index) {
+    toggleParticipant(index, anchor) {
         const trace = this.traces[index];
         const hidden = trace.visible === 'legendonly' || trace.visible === false;
         if (!hidden && this.traces.filter(item => item.visible !== 'legendonly' && item.visible !== false).length <= 1) {
-            this.selectionNotice = 'At least one participant must remain visible.';
+            showParticipantLimitTooltip(this.shadowRoot.querySelector('#participant-limit-tooltip'), anchor);
             return;
         }
-        this.selectionNotice = '';
+        hideParticipantLimitTooltip(this.shadowRoot.querySelector('#participant-limit-tooltip'));
         trace.visible = hidden ? true : 'legendonly';
         this.tracesTable = [...this.traces];
         Plotly.restyle(this.graphDiv, { visible: trace.visible }, [index]);
@@ -710,15 +710,10 @@ export class BoxPlot extends LitElement {
                         </div>
                     </div>
                 </div>
-                ${this.selectionNotice ? html`
-                    <div class="selection-notice" role="status">
-                        ${this.selectionNotice}
-                        <button type="button" @click=${() => { this.selectionNotice = ''; }}>Dismiss</button>
-                    </div>
-                ` : ''}
                 <div class="graph-row" id="todownload">
                     <div class=${ this.isSorted ? 'col-8': 'col-12' } id="chartCapture">
                         <div class="chart" id="box-chart"></div>
+                        <div id="participant-limit-tooltip" class="radar-metric-tooltip" role="tooltip" aria-live="polite" hidden></div>
                         <div class="info-table">
                             <table class="custom-table">
                                 <tbody>
@@ -754,7 +749,7 @@ export class BoxPlot extends LitElement {
                                         ${ this.showAdditionalTable ? html`
                                             ${ this.tracesTable.map((trace, index) => html`
                                                 <tr>
-                                                    <td class="toolColumn" @click="${() => this.handleTableRowClick(index) }">
+                                                    <td class="toolColumn" @click="${event => this.handleTableRowClick(index, event.currentTarget) }">
                                                         <div class="color-box" style="background-color: ${ trace.marker.color }"></div>
                                                         <span>${ trace.name }</span>
                                                     </td>
