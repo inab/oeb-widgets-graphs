@@ -16,11 +16,12 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/1c1a2f2025bdc0f0bb545e657408bc4e1c749e6c/docs/assets/videos/scatter-plot.gif?raw=true" alt="Example scatter plot" />
+  <img src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/scatterplot-preview.gif" alt="Example scatter plot" />
 </p>
 
 ## Contents
 
+- [Contents](#contents)
 - [Documentation and examples](#documentation-and-examples)
 - [Requirements and dependencies](#requirements-and-dependencies)
 - [Development](#development)
@@ -31,7 +32,11 @@
   - [Box plot](#box-plot)
   - [Radar plot](#radar-plot)
   - [Line plot](#line-plot)
-- [Experimental technical bars](#experimental-technical-bars)
+- [Technical plots](#technical-plots)
+  - [Technical radar plot](#technical-radar-plot)
+  - [Aggregated bar plot](#aggregated-bar-plot)
+  - [Metric bar plots](#metric-bar-plots)
+  - [Technical bar data format](#technical-bar-data-format)
 - [Project structure](#project-structure)
 
 ## Documentation and examples
@@ -119,8 +124,8 @@ Import it and provide the widget type and JSON data:
 ```
 
 The supported types are `bar-plot`, `2D-plot` (scatter), `box-plot`,
-`radar-plot` and `line-plot`. Each type expects its corresponding data
-structure; examples are linked below.
+`radar-plot`, `line-plot`, `aggregated-bar-plot` and `technical-raw-plot`.
+Each type expects its corresponding data structure; examples are linked below.
 
 Alternatively, a built UMD bundle can be loaded directly:
 
@@ -139,12 +144,15 @@ highest first by default; set `visualization.optimization` to `"minimize"` to
 rank lowest first (and make the lowest quartile the best one). Once sorted,
 a "Reverse Order" button lets the user invert the display order; quartile
 classification is not affected. The view selector shows whether the original
-or optimal axis range is active.
+or optimal axis range is active. One or two participants are displayed with
+bounded bar widths rather than filling the chart. Long participant labels are
+shortened on the axis; hover the label or bar for the full name. When there
+are many participants, scroll the chart horizontally to see every label.
 
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/barplot.html) |
 [Example data](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/BARPLOT.json)
 
-<img width="320" height="240" alt="Bar plot example" src="https://github.com/inab/oeb-widgets-graphs/blob/0b17d40c325f55df986153659a737abc3f1aa12c/docs/assets/videos/bar-plot.gif?raw=true" />
+<img width="320" height="240" alt="Bar plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/barplot-preview.gif" />
 
 ### Scatter plot
 
@@ -154,11 +162,12 @@ K-means clustering. The view selector shows the active axis range; changing
 views preserves the selected participants.
 At least one participant must remain visible; K-means needs at least four
 participants. A message explains when a selection reaches the limit.
+On narrow charts the legend is scrollable so it remains inside the plot.
 
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/scatterplot.html) |
 [Example data](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT.json)
 
-<img width="320" height="240" alt="Scatter plot example" src="https://github.com/inab/oeb-widgets-graphs/blob/0b17d40c325f55df986153659a737abc3f1aa12c/docs/assets/videos/scatter-plot.gif?raw=true" />
+<img width="320" height="240" alt="Scatter plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/scatterplot-preview.gif" />
 
 ### Box plot
 
@@ -172,36 +181,33 @@ visible.
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/boxplot.html) |
 [Example data](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/BOXPLOT.json)
 
-<img width="320" height="240" alt="Box plot example" src="https://github.com/inab/oeb-widgets-graphs/blob/0b17d40c325f55df986153659a737abc3f1aa12c/docs/assets/videos/box-plot.gif?raw=true" />
+<img width="320" height="240" alt="Box plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/boxplot-preview.gif" />
 
 ### Radar plot
 
 Compares multiple metrics on axes radiating from a common center, with one
 trace per tool. It has two modes, chosen by the metric definitions in
-`metrics_series`. Click a participant in the legend to show or hide it.
+`metrics_series`. Click a participant in the legend to show or hide it; at
+least one participant remains visible. Hover or focus a metric label to see
+the original values of all participants, including those hidden in the legend.
+The last-update date comes from `visualization.dates.modification` or, if
+absent, `dates.modification`; missing dates are shown as "Not provided" and
+malformed dates are identified explicitly. The example dates are synthetic.
 
 **Standard mode** (default). Values are plotted as they are, without
 normalization, so it is only reliable when all metrics share a similar scale.
 Metrics marked for minimization are plotted with their values negated.
 
-**Normalized mode**, for metrics with different units or unbounded ranges, such
-as technical benchmarking (e.g. peak RAM vs. mean CPU). It is enabled when any
-metric declares `"scale": "linear"` or `"log"`, optionally with `unit`, `min`
-and `max`. Every axis is then normalized to 0-1 with the best result on the
-outside (minimized metrics are inverted). Use `"log"` for values spanning orders
-of magnitude (MB vs. GB) and `min`/`max` to fix ranges such as 0-1 vs. 0-100
-(or more for parallel CPU usage). Hover shows the real value with its unit.
-
-```json
-{ "metric_id": "PEAK_RAM", "title": "Peak RAM usage", "optimization": "minimize",
-  "scale": "log", "unit": "MB" }
-```
+**Normalized mode** uses the same widget for metrics with different scales.
+See [Technical radar plot](#technical-radar-plot) for configuration and usage.
 
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/radarplot.html) |
 Example data: [standard](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/RADARPLOT.json),
 [normalized](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/RADARPLOT_TECHNICAL.json)
 
-<img width="320" height="240" alt="Radar plot example" src="https://github.com/inab/oeb-widgets-graphs/blob/0b17d40c325f55df986153659a737abc3f1aa12c/docs/assets/videos/radar-plot.gif?raw=true" />
+**Standard radar**
+
+<img width="320" height="240" alt="Standard radar plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/radarplot-preview.gif" />
 
 ### Line plot
 
@@ -232,42 +238,189 @@ The interquartile-range table instead pools all participant points on each axis.
 Example data: [ROC](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/LINEPLOT.json),
 [precision-recall](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/LINEPLOT_PRECISION_RECALL.json)
 
-<img width="500" height="400" alt="Line plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/25e27732a42364a677df669c70f1512d5058e7d3/docs/assets/videos/line-plot-new.gif?raw=true" />
+<img width="320" height="240"  alt="Line plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/lineplot-preview.gif" />
 
-## Experimental technical bars
+## Technical plots
 
-The **Experimental: technical bars** tab in `npm run dev` is a demo-only
-prototype, not a supported package widget. Its format and behaviour may change.
-It uses synthetic values, not the measurements in the
+The **Technical plots** tab in `npm run dev` uses synthetic values, not the
+measurements in the
 [technical-metrics mapping spreadsheet](https://docs.google.com/spreadsheets/d/1EeeKs3kOX0G0Xedxuu6kp9YFeAJzOyXpN2ZhRIiwCEE/edit?gid=996761434#gid=996761434).
+Technical plots use the same `<widget-element>` interface described in
+[Usage](#usage):
 
-Select one metric to compare tools across execution setups such as Galaxy FR,
-Galaxy EU, Nextflow + Conda and Nextflow + Singularity. The legend and table
-identify both setup and measurement source; Treecript is represented as a
-source within a Nextflow setup, not as a separate workflow manager. Bars use
-the selected metric's original unit and a zero baseline. Missing values are
-shown as `--`, never zero.
+| View | Widget type | Data format |
+| --- | --- | --- |
+| Technical radar | `radar-plot` | [Normalized radar example](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/RADARPLOT_TECHNICAL.json) |
+| Aggregated bar plot | `aggregated-bar-plot` | [Technical bar example](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/AGGREGATED_BARPLOT.json) |
+| Metric bar plots | `technical-raw-plot` | [Technical bar example](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/AGGREGATED_BARPLOT.json) |
 
-The example deliberately keeps source-specific metrics separate until their
-definitions and measurement scopes have been verified:
+These examples describe the current build; an older published package may not
+include the technical bar widget types yet. The combined dashboard is demo-only;
+standalone widgets manage participant selection independently.
 
-| Metric | Treatment in the prototype |
-| --- | --- |
-| Galaxy runtime, Nextflow realtime, Nextflow duration | Separate timing metrics; do not assume they measure the same interval. |
-| Galaxy memory allocated | Separate from memory actually used. |
-| Galaxy maximum memory recorded, Nextflow peak RSS | Separate until measurement scope and units are verified. The spreadsheet's Galaxy FR rows do not list maximum memory. |
-| Nextflow CPU, rchar, wchar | Separate metrics; verify CPU percentage conventions and counter definitions. Do not assume rchar/wchar are physical disk I/O. |
-| Treecript time | Synthetic placeholder only; Treecript field names and mappings still need verification. |
+To explore all three demo views, run `npm run dev`, open the local URL printed
+by Vite, select **Technical plots**, and choose a view using the chips.
 
-The sample's CPU percentage uses 100% per core. Real inputs must use
-consistent units and measurement definitions within a metric. The widget does
-not convert units or automatically establish equivalence between sources.
-Setup time, cached environments, hardware, software versions, input data and
-the measured task can affect results. Compare like-for-like runs and record
-these details before drawing conclusions.
+The tab offers radar, aggregated bars and metric bars, using the same
+synthetic dataset and participant colors. Each view has a clickable participant
+legend; at least one participant must remain selected. The selection persists
+when switching views.
+Each technical view shows its dataset metadata below the plot and an OpenEBench
+logo in its chart.
+Normalization ranges are calculated from the full dataset, not recalculated
+when participants are hidden, so scores remain stable.
 
-Each [synthetic example record](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/AGGREGATED_BARPLOT.json)
-contains a tool `label`, `execution_setup`, `measurement_source`, `workflow`,
+### Technical radar plot
+
+The technical radar (synthetic demo) normalizes metrics with different units.
+Hover or focus a metric label to list the original values of all participants,
+including hidden ones. Hover a point for its run context.
+
+Normalized mode is enabled when any metric declares `"scale": "linear"` or
+`"log"`, optionally with `unit`, `min` and `max`. Each axis is normalized to
+0–1 with the best result on the outside (minimized metrics are inverted).
+Use `"log"` for values spanning orders of magnitude, and explicit bounds for
+fixed ranges such as 0–1 or 0–100. Hover shows the original value and unit.
+
+```json
+{ "metric_id": "PEAK_RAM", "title": "Peak RAM usage", "optimization": "minimize",
+  "scale": "log", "unit": "MB" }
+```
+
+**Package usage:** use `radar-plot` with the
+[normalized radar data format](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/RADARPLOT_TECHNICAL.json).
+Copy that example to your application and serve it at the path below:
+
+```html
+<widget-element id="technical-radar"></widget-element>
+<script type="module">
+  import '@inb/oeb-widgets-graphs';
+
+  const response = await fetch('/data/RADARPLOT_TECHNICAL.json');
+  if (!response.ok) throw new Error('Failed to load radar data');
+  const widget = document.querySelector('#technical-radar');
+  widget.setAttribute('type', 'radar-plot');
+  widget.setAttribute('data', JSON.stringify(await response.json()));
+</script>
+```
+
+In this format, `challenge_participants` contains one record per participant
+and metric with a `label`, `metric_id` and `values[0].v`. Define the axes in
+`visualization.representations[0].metrics_series`, including `scale` for
+normalized mode.
+The technical dashboard data uses a different representation and cannot be
+passed directly to `radar-plot`.
+
+<img width="320" height="240"  alt="Technical radar plot with participant filtering" src="./public/technical-radar.gif" />
+
+### Aggregated bar plot
+
+**Package usage:** use `aggregated-bar-plot` with the same
+[technical bar data format](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/AGGREGATED_BARPLOT.json)
+as the metric bar plots. Copy that example to your application and serve it
+at the path below:
+
+```html
+<widget-element id="aggregated-bars"></widget-element>
+<script type="module">
+  import '@inb/oeb-widgets-graphs';
+
+  const response = await fetch('/data/AGGREGATED_BARPLOT.json');
+  if (!response.ok) throw new Error('Failed to load technical metric data');
+  const widget = document.querySelector('#aggregated-bars');
+  widget.setAttribute('type', 'aggregated-bar-plot');
+  widget.setAttribute('data', JSON.stringify(await response.json()));
+</script>
+```
+
+Click the legend to filter participants; at least one must remain visible.
+The table follows the selection, while normalization ranges use the complete
+dataset. Dataset information appears below the table.
+
+Metrics are grouped on the X axis. Each colored bar represents a participant
+(tool, execution setup and measurement source), identified in the legend.
+Bar heights are normalized independently per metric to 0-1 using the same
+linear or logarithmic approach as the technical radar; the Y-axis numbers are
+hidden because the metrics have different units. Higher scores are better,
+including for minimized metrics, so a taller bar can mean a lower original
+value. Compare participants within a metric; equal heights across different
+metrics do not imply equivalent performance. Bar labels show original values,
+with units on the metric labels. Hover shows original values and units, the
+normalized score and run context. The table shows original values, with
+missing measurements as `--`, never zero.
+The chart lists the normalization ranges below the table.
+Bars remain width-limited when one or two participants are selected.
+
+<img width="320" height="240"  alt="Aggregated bar plot with participant filtering" src="./public/aggregated-bars.gif" />
+
+### Metric bar plots
+
+**Package usage:** use `technical-raw-plot` with the
+[metric bar data format](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/AGGREGATED_BARPLOT.json).
+Copy that example to your application and serve it at the path below:
+
+```html
+<widget-element id="technical-metrics"></widget-element>
+<script type="module">
+  import '@inb/oeb-widgets-graphs';
+
+  const response = await fetch('/data/AGGREGATED_BARPLOT.json');
+  if (!response.ok) throw new Error('Failed to load technical metric data');
+  const widget = document.querySelector('#technical-metrics');
+  widget.setAttribute('type', 'technical-raw-plot');
+  widget.setAttribute('data', JSON.stringify(await response.json()));
+</script>
+```
+
+The widget includes its own participant legend below the description; click
+participants to show or hide them across charts. At least one must remain
+visible. The dataset ID uses `_id` or `series_type`; the optional last-update
+date is read from `dates.modification` or `visualization.dates.modification`.
+Missing dates are shown as "Not provided"; the example date is synthetic.
+The OpenEBench logo follows the same host-specific visibility as other plots.
+
+Select **Metric bar plots** in the same tab for a complementary
+small-multiples view: each metric has its own chart with a linear,
+zero-inclusive axis in its original unit. Participant colors and the P1, P2,
+etc. key are shared across charts. Labels show raw measurements, and each
+chart states whether lower or higher is better. Taller bars always mean larger
+raw values, not necessarily better results. Axis ranges differ between charts,
+so compare participants within each chart, not bar heights across charts.
+The normalized bars and radar give a compact relative overview; these individual
+charts make the original measurements easier to interpret. Each chart has its
+own **Original** and **Optimal** controls. Optimal fits that metric's
+axis to its selected measurements, as in the regular bar plot.
+This can exclude zero and exaggerate differences between bar lengths; the
+default **Original** view includes zero. Optimal is unavailable for fewer
+than two distinct values, and the axis remains zero-inclusive. The independent
+**Order: Original** and **Best first** controls order each chart's participants:
+lower values first for minimized metrics, higher values first for maximized
+metrics, and missing values last. Ties keep their original order. Filtering
+and zooming do not change the selected ordering.
+The charts adapt to the available width, wrapping into fewer columns on smaller
+screens. Bars are width-limited when one or two measurements are visible.
+
+<img width="320" height="240"  alt="Metric bar plots with independent ordering and axis controls" src="./public/metric-bars.gif" />
+
+The sample uses invented values for the same illustrative metrics as the
+technical radar, including accuracy. It does not establish that FastQC and
+Falco, or Galaxy and Nextflow measurements, actually provide equivalent
+measurements. The sample CPU percentage uses 100% per core. For real data,
+verify meaning, scope and units before assigning a shared metric ID; the
+widget does not convert units or establish equivalence. In particular, keep
+Galaxy runtime, Nextflow realtime and Nextflow duration separate unless their
+measurement intervals are verified; allocated memory is not peak memory, and
+Galaxy maximum memory and Nextflow peak RSS need scope verification. Nextflow
+CPU conventions, rchar and wchar definitions, and Treecript mappings also
+need verification. Do not assume rchar/wchar are physical disk I/O. Setup
+time, cached environments, hardware, software versions, input data and the
+measured task can affect results. Compare like-for-like runs.
+
+### Technical bar data format
+
+Both technical bar widgets accept the same input. The data object has a top-level `challenge_participants` array and
+`visualization.representations` array. Each [synthetic example record](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/AGGREGATED_BARPLOT.json)
+in `challenge_participants` contains a tool `label`, `execution_setup`, `measurement_source`, `workflow`,
 `run_context`, `metric_id` and one finite `values[0].v`. The workflow identifies
 the analysis or workload, not its execution platform. There is no workflow
 selector: one dataset must describe one workflow. The `run_context` identifies
@@ -275,11 +428,19 @@ the specific workflow variant or run and is shown on hover.
 
 For now, only one value per tool, setup, source and metric is accepted.
 Repeated runs or variants of a shared step must be separated into datasets;
-they are not silently combined. This prototype does not compute summaries or
+they are not silently combined. This widget does not compute summaries or
 display uncertainty: provide no `e` value (or `e: 0`). Metric definitions
-need a unique `metric_id` and `title`, with optional `unit` and `description`.
-Assign the same metric ID across sources only after confirming equivalent
-meaning, scope and units.
+need a unique `metric_id`, `title`, `scale` (`linear` or `log`) and
+`optimization` (`minimize` or `maximize`), under a representation of type
+`technical-raw-plot` (the legacy `aggregated-bar-plot` representation is also
+accepted), with optional `unit`, `description`,
+`min` and `max`. Logarithmic values and bounds must be positive. Unless
+provided, linear bounds use zero or the observed minimum (whichever is lower)
+and the observed maximum; log bounds round the observed extremes outward to
+powers of ten. Normalized scores for values outside explicit bounds are clipped;
+raw measurements are unchanged. An equal-bound
+range gives a neutral score of 0.5. Scores based on observed ranges may
+change when participants change; specify fixed bounds for stable comparisons.
 
 ## Project structure
 
