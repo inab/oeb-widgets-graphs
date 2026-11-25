@@ -43,6 +43,10 @@
 
 - [Full documentation and live demos](https://inab.github.io/oeb-widgets-graphs/)
 - [Example applications](https://github.com/inab/demo_oeb-widgets-graphs)
+- [Changelog](https://github.com/inab/oeb-widgets-graphs/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/inab/oeb-widgets-graphs/blob/main/CONTRIBUTING.md)
+- [Citation](https://github.com/inab/oeb-widgets-graphs/blob/main/CITATION.cff)
+- [Related poster (2025)](https://doi.org/10.7490/f1000research.1120180.1)
 
 ## Requirements and dependencies
 
@@ -162,7 +166,8 @@ K-means clustering. The view selector shows the active axis range; changing
 views preserves the selected participants.
 At least one participant must remain visible; K-means needs at least four
 participants. A message explains when a selection reaches the limit.
-On narrow charts the legend is scrollable so it remains inside the plot.
+On narrow screens or in narrow containers, the classification table moves
+below the chart. The legend is scrollable so it remains inside the plot.
 
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/scatterplot.html) |
 [Example data](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT.json)
@@ -275,6 +280,8 @@ when participants are hidden, so scores remain stable.
 The technical radar (synthetic demo) normalizes metrics with different units.
 Hover or focus a metric label to list the original values of all participants,
 including hidden ones. Hover a point for its run context.
+The table below the chart shows each metric's scale, raw bounds and preferred
+direction.
 
 Normalized mode is enabled when any metric declares `"scale": "linear"` or
 `"log"`, optionally with `unit`, `min` and `max`. Each axis is normalized to

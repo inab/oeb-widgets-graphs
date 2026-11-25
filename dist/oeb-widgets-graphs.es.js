@@ -162157,6 +162157,19 @@ ${s.shaderPreludeCode.vertexSource}`,
         width: auto;
     }
 
+    @media (max-width: 900px) {
+        .line-plot .tools-table {
+            table-layout: fixed;
+        }
+
+        .line-plot .tools-table th,
+        .line-plot .tools-table td {
+            padding: 6px;
+            font-size: 13px !important;
+            overflow-wrap: anywhere;
+        }
+    }
+
     #chartCapture {
         justify-content: center;
     }
@@ -162202,14 +162215,101 @@ ${s.shaderPreludeCode.vertexSource}`,
         padding-top: 20px;
     }
 
-    @media (max-width: 640px) {
+    .scatter-plot {
+        container: scatter / inline-size;
+    }
+
+    @container scatter (max-width: 900px) {
+        .scatter-plot #graph-filters .col-8 {
+            width: 100%;
+        }
+
+        .scatter-plot .btn-group.btn-graphs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .scatter-plot #todownload {
+            flex-direction: column;
+        }
+
+        .scatter-plot #todownload > .col-8,
+        .scatter-plot #todownload > .col-4 {
+            width: 100%;
+        }
+
+        .scatter-plot .tools-col {
+            padding-left: 0;
+            margin-top: 16px;
+        }
+
+        .scatter-plot .tools-table {
+            table-layout: fixed;
+        }
+
+        .scatter-plot .tools-table th,
+        .scatter-plot .tools-table td {
+            overflow-wrap: anywhere;
+        }
+
+        .scatter-plot .toolColumn span {
+            max-width: calc(100% - 25px);
+        }
+    }
+
+    @container scatter (max-width: 480px) {
         .scatter-plot .info-table {
             padding-left: 0;
             padding-right: 0;
         }
 
+        .scatter-plot .custom-table {
+            table-layout: fixed;
+        }
+
         .scatter-plot .custom-table th,
         .scatter-plot .custom-table td {
+            font-size: 12px !important;
+            overflow-wrap: anywhere;
+        }
+
+        .scatter-plot .btn-group.btn-graphs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .scatter-plot .classification-dropdown,
+        .scatter-plot .view-switch {
+            grid-column: 1 / -1;
+        }
+
+        .scatter-plot .view-switch {
+            justify-content: center;
+        }
+
+        .scatter-plot .download-btn {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .scatter-plot .download-dropdown .dropdown-content {
+            right: 0;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .info-table {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .custom-table {
+            table-layout: fixed;
+        }
+
+        .custom-table th,
+        .custom-table td {
             font-size: 12px !important;
             overflow-wrap: anywhere;
         }
@@ -162316,6 +162416,15 @@ ${s.shaderPreludeCode.vertexSource}`,
 
     .dropdown:hover .dropdown-content {
         display: block;
+    }
+
+    .scatter-plot .dropdown:focus-within .dropdown-content {
+        display: block;
+    }
+
+    .scatter-plot .dropdown:hover,
+    .scatter-plot .dropdown:focus-within {
+        z-index: 2;
     }
 
     .dropdown .btn-icon-wrapper {
@@ -185741,6 +185850,24 @@ var Zu = /* @__PURE__ */ t(((e, t, n) => {
     visibility: visible;
   }
 
+  @media (max-width: 640px) {
+    .popover__content {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      top: auto;
+      bottom: 12px;
+      width: auto;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .popover__content:before {
+      display: none;
+    }
+  }
+
   .popover__message__title {
     text-align: center;
     margin: 0 0 .4rem;
@@ -186665,7 +186792,7 @@ var wd = {
 			...this.getChartFrame(),
 			images: this.getImagePosition(this.optimalview),
 			showlegend: !0
-		}, this.dataInline = {}, this.isDownloading = !1, this.compactLegend = null, this.legendResizeObserver = new ResizeObserver(() => this.resizeLegend()), this.onLegendClick = (e) => {
+		}, this.dataInline = {}, this.isDownloading = !1, this.onLegendClick = (e) => {
 			let t = e.curveNumber;
 			if (t === 0) return !1;
 			if (t > 1) return this.updatePlotOnSelection(t, e.event?.target ?? this.graphDiv) !== !1 && this.toggleTraceVisibility(t), !1;
@@ -186719,6 +186846,45 @@ var wd = {
 			}
 		};
 	}
+	xAxisTitle() {
+		let e = this.axisTitle(this.visualizationData.x_axis), t = this.graphDiv?.clientWidth;
+		if (!t || typeof e.text != "string" || /[<>]/.test(e.text)) return e;
+		let n = document.createElement("canvas").getContext("2d");
+		n.font = `bold ${e.font.size}px Arial, sans-serif`;
+		let r = Math.max(80, t - 100), i = [], a = "";
+		for (let t of e.text.split(/\s+/)) {
+			let e = a ? `${a} ${t}` : t;
+			a && n.measureText(e).width > r && (i.push(a), a = "");
+			for (let e of a ? ` ${t}` : t) a && n.measureText(a + e).width > r && (i.push(a), a = ""), a += e;
+		}
+		return a && i.push(a), e.text = i.join("<br>"), e;
+	}
+	observeChartSize() {
+		this.chartResizeObserver || (this.chartResizeObserver = new ResizeObserver((e) => {
+			let t = e[0].contentRect.width;
+			t && t !== this.observedChartWidth && (this.observedChartWidth = t, this.resizeChart());
+		}), this.chartResizeObserver.observe(this.graphDiv));
+	}
+	resizeChart() {
+		if (!this.graphDiv?._fullLayout || !this.visualizationData) return;
+		let e = this.xAxisTitle(), t = this.getChartFrame();
+		Object.assign(this.layout, t), ge.default.relayout(this.graphDiv, {
+			autosize: !0,
+			"xaxis.title.text": e.text,
+			margin: t.margin,
+			legend: t.legend
+		});
+	}
+	legendY(e) {
+		let t = e?.text?.split("<br>").length ?? 1;
+		return -.35 - Math.max(0, t - 2) * .1;
+	}
+	connectedCallback() {
+		super.connectedCallback(), this.graphDiv && this.observeChartSize();
+	}
+	disconnectedCallback() {
+		this.chartResizeObserver?.disconnect(), this.chartResizeObserver = null, this.observedChartWidth = null, super.disconnectedCallback();
+	}
 	getChartFrame() {
 		let e = this.graphDiv && this.graphDiv.clientWidth < 600;
 		return {
@@ -186731,45 +186897,23 @@ var wd = {
 			},
 			legend: {
 				orientation: "h",
-				x: 0,
-				y: e ? 0 : -.2,
+				x: +!e,
+				xanchor: e ? "left" : "right",
+				y: e ? 0 : this.legendY(this.visualizationData ? this.xAxisTitle() : null),
 				xref: e ? "container" : "paper",
 				yref: e ? "container" : "paper",
-				...e ? {
-					yanchor: "bottom",
-					maxheight: .23
-				} : {},
-				font: { size: e ? 12 : 16 },
+				yanchor: e ? "bottom" : "top",
+				font: { size: e ? 12 : 13 },
+				maxheight: e ? .23 : .25,
 				itemdoubleclick: !1
 			}
 		};
-	}
-	resizeLegend() {
-		if (!this.graphDiv?._fullLayout) return;
-		let e = this.graphDiv.clientWidth < 600;
-		if (e === this.compactLegend) return;
-		this.compactLegend = e;
-		let t = this.getChartFrame();
-		Object.assign(this.layout, t), ge.default.relayout(this.graphDiv, {
-			margin: t.margin,
-			legend: {
-				...t.legend,
-				yanchor: e ? "bottom" : "top",
-				maxheight: e ? .23 : 0
-			}
-		});
-	}
-	connectedCallback() {
-		super.connectedCallback(), this.graphDiv && this.legendResizeObserver.observe(this.graphDiv);
-	}
-	disconnectedCallback() {
-		this.legendResizeObserver.disconnect(), super.disconnectedCallback();
 	}
 	attributeChangedCallback(e, t, n) {
 		this.data = JSON.parse(n), super.attributeChangedCallback(e, t, JSON.parse(n));
 	}
 	updated(e) {
-		this.graphDiv = this.shadowRoot.querySelector("#scatter-chart"), this.legendResizeObserver.observe(this.graphDiv), this.todoDownload = this.shadowRoot.querySelector("#todownload"), this.chartCapture = this.shadowRoot.querySelector("#chartCapture"), this.benchmarkingTable = this.shadowRoot.querySelector("#benchmarkingTable"), this.toolsCol = this.shadowRoot.querySelector("#toolsCol"), e?.size && [...e.keys()].every((e) => e === "quartileDataArray" || e === "isOptimal" || e === "selectionNotice") || (this.myPlot = ge.default.newPlot(this.graphDiv, [], {}, {
+		this.graphDiv = this.shadowRoot.querySelector("#scatter-chart"), this.todoDownload = this.shadowRoot.querySelector("#todownload"), this.chartCapture = this.shadowRoot.querySelector("#chartCapture"), this.benchmarkingTable = this.shadowRoot.querySelector("#benchmarkingTable"), this.toolsCol = this.shadowRoot.querySelector("#toolsCol"), this.observeChartSize(), e?.size && [...e.keys()].every((e) => e === "quartileDataArray" || e === "isOptimal" || e === "selectionNotice") || (this.myPlot = ge.default.newPlot(this.graphDiv, [], {}, {
 			displayModeBar: !1,
 			responsive: !0,
 			hovermode: !1
@@ -186819,13 +186963,13 @@ var wd = {
 			autosize: !0,
 			height: 600,
 			annotations: this.getOptimizationArrow(this.optimalview),
-			xaxis: { title: this.axisTitle(this.visualizationData.x_axis) },
+			xaxis: { title: this.xAxisTitle() },
 			yaxis: { title: this.axisTitle(this.visualizationData.y_axis) },
 			...this.getChartFrame(),
 			images: this.getImagePosition(this.optimalview),
 			showlegend: !0
-		} : (n = this.layout, n.images = this.getImagePosition(this.optimalview)), this.layout.yaxis && this.layout.yaxis.range && (n.yaxis.range = this.layout.yaxis.range, n.xaxis.range = this.layout.xaxis.range), n.xaxis && (n.xaxis.title = this.axisTitle(this.visualizationData.x_axis)), n.yaxis && (n.yaxis.title = this.axisTitle(this.visualizationData.y_axis)), ge.default.newPlot(this.graphDiv, e, n, wd).then((t) => {
-			this.compactLegend = null, this.resizeLegend(), ge.default.animate(t, {
+		} : (n = this.layout, n.images = this.getImagePosition(this.optimalview)), this.layout.yaxis && this.layout.yaxis.range && (n.yaxis.range = this.layout.yaxis.range, n.xaxis.range = this.layout.xaxis.range), n.xaxis && (n.xaxis.title = this.xAxisTitle()), n.yaxis && (n.yaxis.title = this.axisTitle(this.visualizationData.y_axis)), ge.default.newPlot(this.graphDiv, e, n, wd).then((t) => {
+			this.resizeChart(), ge.default.animate(t, {
 				data: e.map((e, t) => ({ opacity: 1 })),
 				traces: Array.from(Array(e.length).keys()),
 				layout: n,
@@ -186909,7 +187053,7 @@ var wd = {
 					dash: "dash"
 				}
 			}],
-			xaxis: { title: this.axisTitle(this.visualizationData.x_axis) },
+			xaxis: { title: this.xAxisTitle() },
 			yaxis: { title: this.axisTitle(this.visualizationData.y_axis) },
 			...this.getChartFrame(),
 			images: this.getImagePosition(this.optimalview),
@@ -186952,7 +187096,7 @@ var wd = {
 			shapes: this.showShapesDiagonal ? _ : [],
 			xaxis: {
 				range: r ? r.x : [this.optimalXaxis[0], this.optimalXaxis[1]],
-				title: this.axisTitle(this.visualizationData.x_axis)
+				title: this.xAxisTitle()
 			},
 			yaxis: {
 				range: r ? r.y : [this.optimalYaxis[0], this.optimalYaxis[1]],
@@ -187321,7 +187465,7 @@ var wd = {
 				let e = this.getParetoTraceUpdate(r, !0), t = {
 					shapes: [],
 					annotations: this.getOptimizationArrow(this.optimalview),
-					xaxis: { title: this.axisTitle(this.visualizationData.x_axis) },
+					xaxis: { title: this.xAxisTitle() },
 					yaxis: { title: this.axisTitle(this.visualizationData.y_axis) },
 					...this.getChartFrame(),
 					images: this.getImagePosition(this.optimalview),
@@ -187454,7 +187598,7 @@ var wd = {
 			height: 600,
 			xaxis: {
 				range: [this.optimalXaxis[0], this.optimalXaxis[1]],
-				title: this.axisTitle(this.visualizationData.x_axis)
+				title: this.xAxisTitle()
 			},
 			yaxis: {
 				range: [this.optimalYaxis[0], this.optimalYaxis[1]],
@@ -187474,7 +187618,7 @@ var wd = {
 		let e = {
 			xaxis: {
 				range: this.getFullRange(this.xValues, Math.min(...this.xValues) / 3),
-				title: this.axisTitle(this.visualizationData.x_axis)
+				title: this.xAxisTitle()
 			},
 			yaxis: {
 				range: this.getFullRange(this.yValues, .05),
@@ -187518,7 +187662,7 @@ var wd = {
 				annotations: this.getOptimizationArrow(this.optimalview),
 				xaxis: {
 					range: [this.optimalXaxis[0], this.optimalXaxis[1]],
-					title: this.axisTitle(this.visualizationData.x_axis)
+					title: this.xAxisTitle()
 				},
 				yaxis: {
 					range: [this.optimalYaxis[0], this.optimalYaxis[1]],
@@ -188342,7 +188486,17 @@ var Ad = {
 		return [
 			_e,
 			ve,
-			bd
+			bd,
+			l`
+                .scale-details { margin: 0 25px 20px; }
+                .scale-details summary { cursor: pointer; font-weight: 600; }
+                .scale-table-wrapper { overflow-x: auto; }
+                .scale-table { min-width: 500px; }
+                .scale-table th, .scale-table td { padding: 6px; }
+                @media (max-width: 640px) {
+                    .scale-details { margin-left: 0; margin-right: 0; }
+                }
+            `
 		];
 	}
 	static properties = {
@@ -188351,10 +188505,11 @@ var Ad = {
 		datasetModDate: { state: !0 },
 		sorted: !1,
 		showAdditionalTable: !1,
-		tracesTable: []
+		tracesTable: [],
+		normalized: { state: !0 }
 	};
 	constructor() {
-		super(), this.imgLogo = ye, this.layout = {
+		super(), this.imgLogo = ye, this.normalized = !1, this.layout = {
 			autosize: !0,
 			height: 600,
 			margin: {
@@ -188660,11 +188815,38 @@ var Ad = {
                     </div>
                 </div>
                 <p class="legend-hint">Click a participant in the legend to show or hide it; at least one must remain visible. Hover or focus a metric label to see all participant values.</p>
+                ${this.normalized ? J`
+                    <p class="legend-hint">Each metric uses its own scale and bounds, mapped to a shared 0–1 chart scale. See metric scales below the chart.</p>
+                ` : ""}
                 <div class="graph-row" id="todownload">
                     <div class=${this.isSorted ? "col-8" : "col-12"} id="chartCapture">
                         <div class="chart" id="radar-chart"></div>
                         <div id="radar-metric-tooltip" class="radar-metric-tooltip" role="tooltip" hidden></div>
                         <div id="radar-selection-tooltip" class="radar-metric-tooltip" role="tooltip" aria-live="polite" hidden>At least one participant must remain visible.</div>
+                        ${this.normalized ? J`
+                            <details class="scale-details" open>
+                                <summary>Metric scales and bounds</summary>
+                                <p>Raw ranges are mapped independently; the outer edge represents the preferred direction for each metric. Hover over the chart for original values.</p>
+                                <div class="scale-table-wrapper">
+                                    <table class="custom-table scale-table">
+                                        <thead>
+                                            <tr><th scope="col">Metric</th><th scope="col">Scale</th><th scope="col">Raw range</th><th scope="col">Outer edge</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            ${Object.entries(this.axisBounds).map(([e, t]) => {
+			let n = this.getMetricSpec(e);
+			return J`<tr>
+                                                    <th scope="row">${e}${n.title ? ` (${n.title})` : ""}</th>
+                                                    <td>${n.scale === "log" ? "Logarithmic" : "Linear"}</td>
+                                                    <td>${t.min} – ${t.max}${n.unit ? ` ${n.unit}` : ""}</td>
+                                                    <td>${n.optimization === "minimize" ? "Lower" : "Higher"}</td>
+                                                </tr>`;
+		})}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </details>
+                        ` : ""}
                         <div class="info-table">
                             <table class="custom-table">
                                 <tbody>
