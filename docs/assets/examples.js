@@ -11,21 +11,21 @@ let requestId = 0;
 async function waitForPlot(widget, currentRequest) {
   const deadline = Date.now() + 20000;
   while (currentRequest === requestId && Date.now() < deadline) {
-    const plot = widget.shadowRoot?.querySelector('bar-plot, scatter-plot, box-plot, radar-plot, line-plot');
-    const graph = plot?.shadowRoot?.querySelector('.js-plotly-plot');
-    if (graph?._fullData?.length && graph.querySelector('.main-svg')) return;
+    const plot = widget.shadowRoot?.querySelector('bar-plot, scatter-plot, box-plot, radar-plot, line-plot, aggregated-bar-plot, technical-small-multiples');
+    const graphs = plot?.shadowRoot?.querySelectorAll('.js-plotly-plot');
+    if (graphs?.length && [...graphs].every(graph => graph._fullData?.length && graph.querySelector('.main-svg'))) return;
     await new Promise(resolve => setTimeout(resolve, 100));
   }
   if (currentRequest === requestId) throw new Error('The plot did not finish rendering.');
 }
 
-async function showSample(button) {
+async function showSample(file, button) {
   const currentRequest = ++requestId;
   for (const item of buttons) {
     item.setAttribute('aria-pressed', String(item === button));
   }
-  description.textContent = button.dataset.description;
-  source.href = example.dataset.sourceRoot + encodeURIComponent(button.dataset.file);
+  if (button) description.textContent = button.dataset.description;
+  if (file) source.href = example.dataset.sourceRoot + encodeURIComponent(file);
   status.textContent = 'Loading plot...';
   status.dataset.state = 'loading';
   chartContainer.dataset.state = 'loading';
@@ -35,10 +35,11 @@ async function showSample(button) {
   chart.replaceChildren();
 
   try {
+    if (!file) throw new Error('No sample file was configured.');
     if (!customElements.get('widget-element')) {
       throw new Error('The widget library could not be loaded.');
     }
-    const response = await fetch(example.dataset.sampleRoot + encodeURIComponent(button.dataset.file));
+    const response = await fetch(example.dataset.sampleRoot + encodeURIComponent(file));
     if (!response.ok) {
       throw new Error(`Sample request failed (${response.status}).`);
     }
@@ -78,6 +79,7 @@ async function showSample(button) {
 }
 
 for (const button of buttons) {
-  button.addEventListener('click', () => showSample(button));
+  button.addEventListener('click', () => showSample(button.dataset.file, button));
 }
-if (buttons.length) showSample(buttons[0]);
+if (buttons.length) showSample(buttons[0].dataset.file, buttons[0]);
+else showSample(example.dataset.defaultFile);

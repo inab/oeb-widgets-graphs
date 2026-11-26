@@ -1,0 +1,10 @@
+{
+  "_id": "SYNTHETIC_BAR_SINGLE",
+  "dates": { "modification": "2024-01-01T00:00:00Z" },
+  "inline_data": {
+    "challenge_participants": [
+      { "tool_id": "Participant_with_a_long_descriptive_name_for_testing", "metric_value": 7.5, "stderr": 0 }
+    ],
+    "visualization": { "metric": "Example metric", "type": "bar-plot" }
+  }
+}

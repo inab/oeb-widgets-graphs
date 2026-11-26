@@ -11,6 +11,32 @@
 
 .example-back {
   margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.example-page .widget-card-img img {
+  max-width: 100%;
+  height: auto;
+}
+
+.technical-plot-description {
+  max-width: 320px;
+  margin: 1rem auto 0;
+  color: #555;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.example-back .sample-button {
+  text-decoration: none;
+}
+
+.example-back .sample-button:hover {
+  background: #0b579f;
+  color: white;
 }
 
 .example-samples {

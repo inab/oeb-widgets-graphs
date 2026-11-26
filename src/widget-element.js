@@ -5,21 +5,20 @@ import { ScatterPlot } from './scatter-plot';
 import { BoxPlot } from './box-plot';
 import { RadarPlot } from './radar-plot';
 import { LinePlot } from './line-plot';
+import './aggregated-bar-plot.js';
+import './technical-small-multiples.js';
 
 export class WidgetElement extends LitElement {
   static properties = {
     data: {},
     type: ''
   };
-    
+
   constructor() {
     super()
   }
 
   attributeChangedCallback(name, oldVal, newVal) {
-    console.log("name: " , name)
-    console.log("oldVal: " ,oldVal);
-      console.log("newVal: ",  newVal);
     super.attributeChangedCallback(name, oldVal, newVal);
   }
 
@@ -34,6 +33,10 @@ export class WidgetElement extends LitElement {
       return html`<radar-plot data = ${ this.data }></radar-plot>`
     } else if(this.type == 'line-plot') {
       return html`<line-plot data = ${ this.data }></line-plot>`
+    } else if(this.type == 'aggregated-bar-plot') {
+      return html`<aggregated-bar-plot data=${this.data}></aggregated-bar-plot>`
+    } else if(this.type == 'technical-raw-plot') {
+      return html`<technical-small-multiples data=${this.data}></technical-small-multiples>`
     } else {
       return html`<p>No element</p>`
     }

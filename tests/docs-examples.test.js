@@ -6,8 +6,8 @@ import { setImmediate } from 'node:timers/promises';
 
 const script = await readFile(new URL('../docs/assets/examples.js', import.meta.url), 'utf8');
 
-function setup(fetch, libraryAvailable = true, graph = { _fullData: [{}], querySelector() { return {}; } }) {
-  const buttons = ['first.json', 'second.json'].map((file) => ({
+function setup(fetch, libraryAvailable = true, graphs = [{ _fullData: [{}], querySelector() { return {}; } }], widgetType = 'line-plot', files = ['first.json', 'second.json']) {
+  const buttons = (files.length > 1 ? files : []).map((file) => ({
     dataset: { file, description: `Description for ${file}` },
     attributes: {},
     setAttribute(name, value) { this.attributes[name] = value; },
@@ -25,14 +25,14 @@ function setup(fetch, libraryAvailable = true, graph = { _fullData: [{}], queryS
   };
   const chartContainer = { dataset: {} };
   const elements = {
-    '.sample-description': description,
+    '.sample-description': files.length > 1 ? description : null,
     '.sample-source': source,
     '.example-status': status,
     '.example-chart': chartContainer,
     '.example-chart-content': chart,
   };
   const example = {
-    dataset: { widgetType: 'line-plot', bundleUrl: '/bundle.js', sampleRoot: '/samples/', sourceRoot: '/source/' },
+    dataset: { widgetType, defaultFile: files[0], bundleUrl: '/bundle.js', sampleRoot: '/samples/', sourceRoot: '/source/' },
     querySelector(selector) { return elements[selector]; },
     querySelectorAll() { return buttons; },
   };
@@ -41,10 +41,9 @@ function setup(fetch, libraryAvailable = true, graph = { _fullData: [{}], queryS
     document: {
       querySelector(selector) { return selector === '.live-example' ? example : usage; },
       createElement(tag) {
-        return { tag, shadowRoot: { querySelector() {
-          return { shadowRoot: { querySelector() {
-            return graph;
-          } } };
+        return { tag, shadowRoot: { querySelector(selector) {
+          if (!selector.split(', ').includes(widgetType === 'technical-raw-plot' ? 'technical-small-multiples' : widgetType)) return null;
+          return { shadowRoot: { querySelectorAll() { return graphs; } } };
         } } };
       },
     },
@@ -82,9 +81,27 @@ test('loads and switches samples with the correct widget data', async () => {
   assert.match(app.usage.textContent, /"url": "\/samples\/second\.json"/);
 });
 
+test('loads a single sample without a selector and retains its source link', async () => {
+  const app = setup(async url => response({ url }), true, undefined, 'radar-plot', ['only.json']);
+  await setImmediate();
+  assert.equal(app.buttons.length, 0);
+  assert.equal(app.status.dataset.state, 'ready');
+  assert.equal(app.source.href, '/source/only.json');
+  assert.deepEqual(JSON.parse(app.chart.children[0].data), { url: '/samples/only.json' });
+  assert.match(app.usage.textContent, /"url": "\/samples\/only\.json"/);
+});
+
+test('reports an example without a configured sample', async () => {
+  const app = setup(async () => response({}), true, undefined, 'radar-plot', []);
+  await setImmediate();
+  assert.equal(app.status.dataset.state, 'error');
+  assert.match(app.status.textContent, /No sample file was configured/);
+  assert.equal(app.errors.length, 1);
+});
+
 test('keeps the loading indicator until the plot has rendered', async () => {
   const graph = { _fullData: [], querySelector() { return {}; } };
-  const app = setup(async () => response({}), true, graph);
+  const app = setup(async () => response({}), true, [graph]);
   await setImmediate();
   assert.equal(app.status.dataset.state, 'loading');
   assert.equal(app.chartContainer.dataset.state, 'loading');
@@ -93,6 +110,28 @@ test('keeps the loading indicator until the plot has rendered', async () => {
   await new Promise(resolve => setTimeout(resolve, 150));
   assert.equal(app.status.dataset.state, 'ready');
   assert.equal(app.chart.attributes['aria-busy'], 'false');
+});
+
+test('waits for all metric bar charts to render', async () => {
+  const graphs = [
+    { _fullData: [{}], querySelector() { return {}; } },
+    { _fullData: [], querySelector() { return {}; } },
+  ];
+  const app = setup(async () => response({}), true, graphs, 'technical-raw-plot');
+  await setImmediate();
+  assert.equal(app.status.dataset.state, 'loading');
+  graphs[1]._fullData.push({});
+  await new Promise(resolve => setTimeout(resolve, 150));
+  assert.equal(app.status.dataset.state, 'ready');
+  assert.equal(app.chart.children[0].type, 'technical-raw-plot');
+});
+
+test('loads an aggregated bar plot example', async () => {
+  const graph = { _fullData: [{}], querySelector() { return {}; } };
+  const app = setup(async () => response({}), true, [graph], 'aggregated-bar-plot');
+  await setImmediate();
+  assert.equal(app.status.dataset.state, 'ready');
+  assert.equal(app.chart.children[0].type, 'aggregated-bar-plot');
 });
 
 test('reports sample and widget loading errors', async () => {

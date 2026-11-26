@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/examples.css">
   <script defer src="{{ site.baseurl }}/assets/prism.js"></script>
   <script defer src="{{ site.baseurl }}/assets/copy-code.js"></script>
+  {% if page.widget_type %}
   <script defer src="https://cdn.jsdelivr.net/gh/inab/oeb-widgets-graphs@{{ site.demo_revision }}/dist/oeb-widgets-graphs.umd.js"></script>
   <script defer src="{{ site.baseurl }}/assets/examples.js"></script>
+  {% endif %}
 </head>
 <body>
   <header class="site-header" role="banner">
@@ -32,17 +34,26 @@
   </header>
   <main class="page-content">
     <div class="wrapper example-page">
-      <p class="example-back"><a href="{{ site.baseurl }}/">&larr; All plots</a></p>
+      <nav class="example-back" aria-label="Example navigation">
+        <a class="sample-button" href="{{ site.baseurl }}/">&larr; All plots</a>
+        {% if page.technical_plot %}
+        <a href="{{ '/_examples/technical-plots.html' | relative_url }}">&larr; Technical plots</a>
+        {% endif %}
+      </nav>
       <section class="example-overview">
         <h1>{{ page.title | escape }} overview</h1>
         {{ content }}
       </section>
+      {% if page.widget_type %}
+      {% assign sample_count = page.samples | size %}
       <section class="live-example"
         data-widget-type="{{ page.widget_type | escape }}"
+        data-default-file="{{ page.samples[0].file | escape }}"
         data-bundle-url="https://cdn.jsdelivr.net/gh/inab/oeb-widgets-graphs@{{ site.demo_revision }}/dist/oeb-widgets-graphs.umd.js"
         data-sample-root="https://cdn.jsdelivr.net/gh/inab/oeb-widgets-graphs@{{ site.demo_revision }}/src/demo/files/"
         data-source-root="https://github.com/inab/oeb-widgets-graphs/blob/{{ site.demo_revision }}/src/demo/files/">
         <h2>Interactive examples</h2>
+        {% if sample_count > 1 %}
         <div class="example-samples">
           <p>Choose a sample, then use the chart controls and legend to explore it.</p>
           <div class="sample-list" role="group" aria-label="Sample">
@@ -55,18 +66,29 @@
           <p class="sample-source-wrapper"><a class="sample-source" target="_blank" rel="noopener noreferrer"
             href="https://github.com/inab/oeb-widgets-graphs/tree/{{ site.demo_revision }}/src/demo/files">View sample JSON (opens in a new tab)</a></p>
         </div>
+        {% endif %}
         <div class="example-chart" data-state="loading">
           <p class="example-status" role="status" data-state="loading">Loading plot...</p>
           <div class="example-chart-content" aria-busy="true"></div>
         </div>
+        {% if sample_count == 1 %}
+        <p class="sample-source-wrapper"><a class="sample-source" target="_blank" rel="noopener noreferrer"
+          href="https://github.com/inab/oeb-widgets-graphs/tree/{{ site.demo_revision }}/src/demo/files">View sample JSON (opens in a new tab)</a></p>
+        {% endif %}
       </section>
       <section class="example-usage">
         <h2>How to use this plot</h2>
-        <p>This HTML example includes the selected sample JSON. Select another sample above to update the code, or replace the data with your own.</p>
+        <p>This HTML example includes the sample JSON. {% if sample_count > 1 %}Select another sample above to update the code, or replace{% else %}Replace{% endif %} the data with your own.</p>
         <pre><code class="language-html example-usage-code" data-copy-ready="false">Loading example...</code></pre>
         <p>For npm installation, see the <a href="{{ site.baseurl }}/">documentation home</a>.</p>
       </section>
-      <p class="example-back"><a href="{{ site.baseurl }}/">&larr; Back to all plots</a></p>
+      {% endif %}
+      <nav class="example-back" aria-label="Example navigation">
+        <a class="sample-button" href="{{ site.baseurl }}/">&larr; Back to all plots</a>
+        {% if page.technical_plot %}
+        <a href="{{ '/_examples/technical-plots.html' | relative_url }}">&larr; Technical plots</a>
+        {% endif %}
+      </nav>
     </div>
   </main>
   <footer class="site-footer"><div class="wrapper">OpenEBench Graph Widgets</div></footer>

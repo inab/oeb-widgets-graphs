@@ -6,6 +6,12 @@ samples:
   - label: Default
     file: BARPLOT.json
     description: Positive values, highest ranked first.
+  - label: One participant
+    file: BARPLOT_SINGLE.json
+    description: One participant with a long name.
+  - label: Many participants
+    file: BARPLOT_MANY.json
+    description: Many participants with long names.
   - label: Mixed signs
     file: BARPLOT_NEGATIVE_MIXED.json
     description: Bars above and below zero.
