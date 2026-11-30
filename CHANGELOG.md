@@ -6,6 +6,8 @@ and [releases](https://github.com/inab/oeb-widgets-graphs/releases).
 
 ## 1.3.0
 
+- Updated Plotly.js and Vite dependencies.
+- Expanded npm keywords and updated README badges.
 - Preserve package description, keywords, repository, homepage, issue tracker
   and author metadata in the distributable package.
 - Added standalone aggregated and per-metric technical bar widgets and a

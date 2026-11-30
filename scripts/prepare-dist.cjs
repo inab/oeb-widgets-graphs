@@ -33,7 +33,16 @@ fs.writeFileSync(distPkgPath, JSON.stringify(distPkg, null, 2));
   const src = path.join(__dirname, '..', file);
   if (fs.existsSync(src)) {
     if (file === 'README.md') {
-      const readme = fs.readFileSync(src, 'utf8').replaceAll('src="./public/', 'src="./');
+      const source = fs.readFileSync(src, 'utf8');
+      const developmentLink = /^- \[Development\]\(#development\)\r?\n/m;
+      const developmentSection = /^## Development\r?\n[\s\S]*?(?=^## )/m;
+      if (!developmentLink.test(source) || !developmentSection.test(source)) {
+        throw new Error('README development link or section not found');
+      }
+      const readme = source
+        .replace(developmentLink, '')
+        .replace(developmentSection, '')
+        .replaceAll('src="./public/', 'src="./');
       fs.writeFileSync(path.join(distPath, file), readme);
     } else {
       fs.copyFileSync(src, path.join(distPath, file));

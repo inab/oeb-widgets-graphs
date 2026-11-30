@@ -10,6 +10,8 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@inb/oeb-widgets-graphs"><img src="https://img.shields.io/npm/v/%40inb%2Foeb-widgets-graphs?label=npm%20published" alt="Published npm version" /></a>
+  <a href="https://www.npmjs.com/package/@inb/oeb-widgets-graphs"><img src="https://img.shields.io/npm/dm/%40inb%2Foeb-widgets-graphs" alt="Monthly npm downloads" /></a>
+  <a href="https://inab.github.io/oeb-widgets-graphs/"><img src="https://img.shields.io/badge/docs-examples-blue" alt="Documentation and examples" /></a>
   <a href="https://github.com/inab/oeb-widgets-graphs/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache 2.0" /></a>
   <a href="https://nodejs.org/en/about/previous-releases"><img src="https://img.shields.io/badge/Node.js-26%20LTS%20recommended-339933" alt="Node.js 26 LTS recommended" /></a>
   <img src="https://img.shields.io/github/languages/code-size/inab/oeb-widgets-graphs" alt="GitHub code size" />
@@ -60,7 +62,7 @@ The main dependencies and their declared version ranges are:
 | Dependency | Version range | Purpose |
 | --- | --- | --- |
 | [Lit](https://lit.dev/) | `^3.3.3` | Web components |
-| [Plotly.js](https://plotly.com/javascript/) | `^4.3.0` | Chart rendering |
+| [Plotly.js](https://plotly.com/javascript/) | `^4.3.1` | Chart rendering |
 | [D3](https://d3js.org/) | `^7.9.2` | Data visualization utilities |
 | [Bootstrap](https://getbootstrap.com/) | `^5.3.9` | UI styles |
 | [jsPDF](https://github.com/parallax/jsPDF) | `^4.2.1` | PDF export |
@@ -68,7 +70,7 @@ The main dependencies and their declared version ranges are:
 | [html2canvas](https://html2canvas.hertzen.com/) | `^1.4.1` | HTML capture for exports |
 | [simple-statistics](https://simple-statistics.github.io/) | `^8.0.0` | Statistical calculations |
 | [pareto-frontier](https://www.npmjs.com/package/pareto-frontier) | `^1.1.1` | Pareto frontier calculations |
-| [Vite](https://vite.dev/) | `^8.3.8` | Development server and build tool |
+| [Vite](https://vite.dev/) | `^8.4.0` | Development server and build tool |
 
 These are ranges, not exact installed versions. See
 [`package.json`](https://github.com/inab/oeb-widgets-graphs/blob/main/package.json)
@@ -98,9 +100,12 @@ Build the distributable package:
 npm run build
 ```
 
-The build writes the package to `dist/` and copies this README into it.
+The build writes the package to `dist/` and copies this README into it without
+the development section.
 See the [demo source](https://github.com/inab/oeb-widgets-graphs/tree/main/src/demo)
 for sample data and local development examples.
+To explore the technical widgets, open the local demo, select **Technical
+plots**, and choose a view using the chips.
 
 ## Usage
 
@@ -247,8 +252,7 @@ Example data: [ROC](https://github.com/inab/oeb-widgets-graphs/blob/main/src/dem
 
 ## Technical plots
 
-The **Technical plots** tab in `npm run dev` uses synthetic values, not the
-measurements in the
+The technical plot examples use synthetic values, not the measurements in the
 [technical-metrics mapping spreadsheet](https://docs.google.com/spreadsheets/d/1EeeKs3kOX0G0Xedxuu6kp9YFeAJzOyXpN2ZhRIiwCEE/edit?gid=996761434#gid=996761434).
 Technical plots use the same `<widget-element>` interface described in
 [Usage](#usage):
@@ -263,10 +267,8 @@ These examples describe the current build; an older published package may not
 include the technical bar widget types yet. The combined dashboard is demo-only;
 standalone widgets manage participant selection independently.
 
-To explore all three demo views, run `npm run dev`, open the local URL printed
-by Vite, select **Technical plots**, and choose a view using the chips.
-
-The tab offers radar, aggregated bars and metric bars, using the same
+The local demo's **Technical plots** tab offers radar, aggregated bars and
+metric bars, using the same
 synthetic dataset and participant colors. Each view has a clickable participant
 legend; at least one participant must remain selected. The selection persists
 when switching views.

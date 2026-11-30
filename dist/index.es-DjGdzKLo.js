@@ -1,4 +1,4 @@
-import { n as e, t } from "./rolldown-runtime-CYdcPHCu.js";
+import { n as e, t } from "./rolldown-runtime-DuJkD5qS.js";
 import { t as n } from "./typeof-BbZTyl9a.js";
 // node_modules/core-js/internals/global-this.js
 var r = /* @__PURE__ */ t(((e, t, n) => {
@@ -397,7 +397,7 @@ var r = /* @__PURE__ */ t(((e, t, n) => {
 	var n = me(), r = Math.min;
 	t.exports = function(e) {
 		var t = n(e);
-		return t > 0 ? r(t, 9007199254740991) : 0;
+		return t > 0 ? r(t, 0x1fffffffffffff) : 0;
 	};
 })), ge = /* @__PURE__ */ t(((e, t) => {
 	var n = V();
@@ -1045,21 +1045,21 @@ var r = /* @__PURE__ */ t(((e, t, n) => {
 		return l.error && c(l.value), s.promise;
 	} });
 })), ht = /* @__PURE__ */ t((() => {
-	var e = U(), t = nt(), n = tt().CONSTRUCTOR;
+	var e = U(), t = nt();
 	e({
 		target: "Promise",
 		stat: !0,
-		forced: n
+		forced: tt().CONSTRUCTOR
 	}, { reject: function(e) {
-		var n = t.f(this), r = n.reject;
-		return r(e), n.promise;
+		var n = t.f(this);
+		return (0, n.reject)(e), n.promise;
 	} });
 })), gt = /* @__PURE__ */ t(((e, t) => {
 	var n = B(), r = _(), i = nt();
 	t.exports = function(e, t) {
 		if (n(e), r(t) && t.constructor === e) return t;
-		var a = i.f(e), o = a.resolve;
-		return o(t), a.promise;
+		var a = i.f(e);
+		return (0, a.resolve)(t), a.promise;
 	};
 })), _t = /* @__PURE__ */ t((() => {
 	var e = U(), t = v(), n = k(), r = et(), i = tt().CONSTRUCTOR, a = gt(), o = t("Promise"), s = n && !i;
@@ -1481,12 +1481,8 @@ var bt = /* @__PURE__ */ t(((e, t) => {
 			if (e === m && M) return M;
 			if (!x && e && e in A) return A[e];
 			switch (e) {
-				case C: return function() {
-					return new a(this, e);
-				};
-				case w: return function() {
-					return new a(this, e);
-				};
+				case C:
+				case w:
 				case T: return function() {
 					return new a(this, e);
 				};
@@ -1680,7 +1676,7 @@ var rn = /* @__PURE__ */ t(((e, t) => {
 		return l(t, d - n.length, d) === n;
 	} });
 })), cn = /* @__PURE__ */ t((() => {
-	var e = s(), t = u(), n = At(), r = B(), a = _(), o = m(), c = Re(), l = Mt(), d = V(), f = bt(), p = D(), h = Pt(), g = Ft(), v = St(), y = i(), b = v.UNSUPPORTED_Y, x = 4294967295, S = Math.min, C = t([].push), w = t("".slice), T = t("".indexOf), E = !y(function() {
+	var e = s(), t = u(), n = At(), r = B(), a = _(), o = m(), c = Re(), l = Mt(), d = V(), f = bt(), p = D(), h = Pt(), g = Ft(), v = St(), y = i(), b = v.UNSUPPORTED_Y, x = 0xffffffff, S = Math.min, C = t([].push), w = t("".slice), T = t("".indexOf), E = !y(function() {
 		var e = /(?:)/, t = e.exec;
 		e.exec = function() {
 			return t.apply(this, arguments);
@@ -2195,18 +2191,11 @@ function Pn(e, t, n, r, i) {
 			return i.sweepFlag !== void 0 && 0 > g && (i.sweepFlag = +!i.sweepFlag), i;
 		}));
 	}
-	function o() {
-		return function(e) {
-			var t = {};
-			for (var n in e) t[n] = e[n];
-			return t;
-		};
-	}
 	e.ROUND = function(e) {
 		function t(t) {
 			return Math.round(t * e) / e;
 		}
-		return e === void 0 && (e = 0x9184e72a000), En(e), function(e) {
+		return e === void 0 && (e = 1e13), En(e), function(e) {
 			return e.x1 !== void 0 && (e.x1 = t(e.x1)), e.y1 !== void 0 && (e.y1 = t(e.y1)), e.x2 !== void 0 && (e.x2 = t(e.x2)), e.y2 !== void 0 && (e.y2 = t(e.y2)), e.x !== void 0 && (e.x = t(e.x)), e.y !== void 0 && (e.y = t(e.y)), e.rX !== void 0 && (e.rX = t(e.rX)), e.rY !== void 0 && (e.rY = t(e.rY)), e;
 		};
 	}, e.TO_ABS = t, e.TO_REL = function() {
@@ -2271,7 +2260,13 @@ function Pn(e, t, n, r, i) {
 		return i((function(e, t, n) {
 			return e.relative && (t = 0, n = 0), K.ARC === e.type && On(e, t, n), e;
 		}));
-	}, e.CLONE = o, e.CALCULATE_BOUNDS = function() {
+	}, e.CLONE = function() {
+		return function(e) {
+			var t = {};
+			for (var n in e) t[n] = e[n];
+			return t;
+		};
+	}, e.CALCULATE_BOUNDS = function() {
 		var e = function(e) {
 			var t = {};
 			for (var n in e) t[n] = e[n];
@@ -2455,8 +2450,8 @@ var Fn, In = function() {
 		return Object.create(this, { parse: { value: function(t, n) {
 			n === void 0 && (n = []);
 			for (var r = 0, i = Object.getPrototypeOf(this).parse.call(this, t); r < i.length; r++) {
-				var a = i[r], o = e(a);
-				Array.isArray(o) ? n.push.apply(n, o) : n.push(o);
+				var a = e(i[r]);
+				Array.isArray(a) ? n.push.apply(n, a) : n.push(a);
 			}
 			return n;
 		} } });
@@ -4312,7 +4307,7 @@ var Yr = class {
 		n && (e.textBaseline = n);
 	}
 	initializeCoordinates() {
-		this.x = 0, this.y = 0, this.leafTexts = [], this.textChunkStart = 0, this.minX = Infinity, this.maxX = -Infinity;
+		this.x = 0, this.y = 0, this.leafTexts = [], this.textChunkStart = 0, this.minX = 1e400, this.maxX = -1e400;
 	}
 	getBoundingBox(e) {
 		if (this.type !== "text") return this.getTElementBoundingBox(e);
@@ -4377,7 +4372,7 @@ var Yr = class {
 			var e = this.leafTexts[this.textChunkStart], t = e.getStyle("text-anchor").getString("start"), n = 0;
 			n = t === "start" ? e.x - this.minX : t === "end" ? e.x - this.maxX : e.x - (this.minX + this.maxX) / 2;
 			for (var r = this.textChunkStart; r < this.leafTexts.length; r++) this.leafTexts[r].x += n;
-			this.minX = Infinity, this.maxX = -Infinity, this.textChunkStart = this.leafTexts.length;
+			this.minX = 1e400, this.maxX = -1e400, this.textChunkStart = this.leafTexts.length;
 		}
 	}
 	adjustChildCoordinatesRecursive(e) {
@@ -5590,15 +5585,8 @@ function Yi(e) {
 	}
 	return e;
 }
-function Xi(e, t) {
-	var n = document.createElement("canvas");
-	return n.width = e, n.height = t, n;
-}
-function Zi(e) {
-	return Qi.apply(this, arguments);
-}
-function Qi() {
-	return Qi = yt(function* (e) {
+function Xi() {
+	return Xi = yt(function* (e) {
 		var t = arguments.length > 1 && arguments[1] !== void 0 && arguments[1], n = document.createElement("img");
 		return t && (n.crossOrigin = "Anonymous"), new Promise((t, r) => {
 			n.onload = () => {
@@ -5607,9 +5595,9 @@ function Qi() {
 				r(a);
 			}, n.src = e;
 		});
-	}), Qi.apply(this, arguments);
+	}), Xi.apply(this, arguments);
 }
-var $i = class e {
+var Zi = class e {
 	constructor(t) {
 		var { rootEmSize: n = 12, emSize: r = 12, createCanvas: i = e.createCanvas, createImage: a = e.createImage, anonymousCrossOrigin: o } = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
 		this.canvg = t, this.definitions = Object.create(null), this.styles = Object.create(null), this.stylesSpecificity = Object.create(null), this.images = [], this.fonts = [], this.emSizeStack = [], this.uniqueId = 0, this.screen = t.screen, this.rootEmSize = n, this.emSize = r, this.createCanvas = i, this.createImage = this.bindCreateImage(a, o), this.screen.wait(this.isImagesLoaded.bind(this)), this.screen.wait(this.isFontsLoaded.bind(this));
@@ -5662,8 +5650,13 @@ var $i = class e {
 		this.screen.setViewBox(Yi({ document: this }, e));
 	}
 };
-$i.createCanvas = Xi, $i.createImage = Zi, $i.elementTypes = qi;
-function ea(e, t) {
+Zi.createCanvas = function(e, t) {
+	var n = document.createElement("canvas");
+	return n.width = e, n.height = t, n;
+}, Zi.createImage = function(e) {
+	return Xi.apply(this, arguments);
+}, Zi.elementTypes = qi;
+function Qi(e, t) {
 	var n = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var r = Object.getOwnPropertySymbols(e);
@@ -5673,22 +5666,22 @@ function ea(e, t) {
 	}
 	return n;
 }
-function ta(e) {
+function $i(e) {
 	for (var t = 1; t < arguments.length; t++) {
 		var n = arguments[t] == null ? {} : arguments[t];
-		t % 2 ? ea(Object(n), !0).forEach(function(t) {
+		t % 2 ? Qi(Object(n), !0).forEach(function(t) {
 			nn(e, t, n[t]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : ea(Object(n)).forEach(function(t) {
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : Qi(Object(n)).forEach(function(t) {
 			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
 		});
 	}
 	return e;
 }
-var na = class e {
+var ea = class e {
 	constructor(e, t) {
 		var n = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
 		this.parser = new Mr(n), this.screen = new kr(e, n), this.options = n;
-		var r = new $i(this, n), i = r.createDocumentElement(t);
+		var r = new Zi(this, n), i = r.createDocumentElement(t);
 		this.document = r, this.documentElement = i;
 	}
 	static from(t, n) {
@@ -5704,11 +5697,11 @@ var na = class e {
 	}
 	fork(t, n) {
 		var r = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
-		return e.from(t, n, ta(ta({}, this.options), r));
+		return e.from(t, n, $i($i({}, this.options), r));
 	}
 	forkString(t, n) {
 		var r = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
-		return e.fromString(t, n, ta(ta({}, this.options), r));
+		return e.fromString(t, n, $i($i({}, this.options), r));
 	}
 	ready() {
 		return this.screen.ready();
@@ -5720,7 +5713,7 @@ var na = class e {
 		var e = arguments, t = this;
 		return yt(function* () {
 			var n = e.length > 0 && e[0] !== void 0 ? e[0] : {};
-			t.start(ta({
+			t.start($i({
 				enableRedraw: !0,
 				ignoreAnimation: !0,
 				ignoreMouse: !0
@@ -5729,7 +5722,7 @@ var na = class e {
 	}
 	start() {
 		var e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {}, { documentElement: t, screen: n, options: r } = this;
-		n.start(t, ta(ta({ enableRedraw: !0 }, r), e));
+		n.start(t, $i($i({ enableRedraw: !0 }, r), e));
 	}
 	stop() {
 		this.screen.stop();
@@ -5739,4 +5732,4 @@ var na = class e {
 		this.documentElement.resize(e, t, n);
 	}
 };
-export { Ci as AElement, _i as AnimateColorElement, gi as AnimateElement, vi as AnimateTransformElement, Yr as BoundingBox, vr as CB1, yr as CB2, br as CB3, xr as CB4, na as Canvg, na as default, ri as CircleElement, zi as ClipPathElement, ui as DefsElement, Ki as DescElement, $i as Document, X as Element, ii as EllipseElement, Ii as FeColorMatrixElement, Ui as FeCompositeElement, Vi as FeDropShadowElement, Wi as FeGaussianBlurElement, Hi as FeMorphologyElement, Bi as FilterElement, Jr as Font, yi as FontElement, bi as FontFaceElement, di as GElement, Zr as GlyphElement, fi as GradientElement, Oi as ImageElement, ai as LineElement, pi as LinearGradientElement, li as MarkerElement, Li as MaskElement, Ir as Matrix, xi as MissingGlyphElement, Er as Mouse, mr as PSEUDO_ZERO, Mr as Parser, Q as PathElement, Z as PathParser, ci as PatternElement, Y as Point, si as PolygonElement, oi as PolylineElement, J as Property, Sr as QB1, Cr as QB2, wr as QB3, mi as RadialGradientElement, ni as RectElement, Xr as RenderedElement, Pr as Rotate, ti as SVGElement, Ai as SVGFontLoader, Fr as Scale, kr as Screen, Lr as Skew, Rr as SkewX, zr as SkewY, hi as StopElement, ji as StyleElement, ki as SymbolElement, Si as TRefElement, $r as TSpanElement, Qr as TextElement, Ei as TextPathElement, Gi as TitleElement, Hr as Transform, Nr as Translate, Ur as UnknownElement, Mi as UseElement, Tr as ViewPort, Qn as compressSpaces, pr as getSelectorSpecificity, nr as normalizeAttributeName, ir as normalizeColor, rr as parseExternalUrl, Zn as presets, q as toNumbers, $n as trimLeft, er as trimRight, hr as vectorMagnitude, _r as vectorsAngle, gr as vectorsRatio };
+export { Ci as AElement, _i as AnimateColorElement, gi as AnimateElement, vi as AnimateTransformElement, Yr as BoundingBox, vr as CB1, yr as CB2, br as CB3, xr as CB4, ea as Canvg, ea as default, ri as CircleElement, zi as ClipPathElement, ui as DefsElement, Ki as DescElement, Zi as Document, X as Element, ii as EllipseElement, Ii as FeColorMatrixElement, Ui as FeCompositeElement, Vi as FeDropShadowElement, Wi as FeGaussianBlurElement, Hi as FeMorphologyElement, Bi as FilterElement, Jr as Font, yi as FontElement, bi as FontFaceElement, di as GElement, Zr as GlyphElement, fi as GradientElement, Oi as ImageElement, ai as LineElement, pi as LinearGradientElement, li as MarkerElement, Li as MaskElement, Ir as Matrix, xi as MissingGlyphElement, Er as Mouse, mr as PSEUDO_ZERO, Mr as Parser, Q as PathElement, Z as PathParser, ci as PatternElement, Y as Point, si as PolygonElement, oi as PolylineElement, J as Property, Sr as QB1, Cr as QB2, wr as QB3, mi as RadialGradientElement, ni as RectElement, Xr as RenderedElement, Pr as Rotate, ti as SVGElement, Ai as SVGFontLoader, Fr as Scale, kr as Screen, Lr as Skew, Rr as SkewX, zr as SkewY, hi as StopElement, ji as StyleElement, ki as SymbolElement, Si as TRefElement, $r as TSpanElement, Qr as TextElement, Ei as TextPathElement, Gi as TitleElement, Hr as Transform, Nr as Translate, Ur as UnknownElement, Mi as UseElement, Tr as ViewPort, Qn as compressSpaces, pr as getSelectorSpecificity, nr as normalizeAttributeName, ir as normalizeColor, rr as parseExternalUrl, Zn as presets, q as toNumbers, $n as trimLeft, er as trimRight, hr as vectorMagnitude, _r as vectorsAngle, gr as vectorsRatio };
