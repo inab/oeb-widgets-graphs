@@ -101,7 +101,7 @@ npm run build
 ```
 
 The build writes the package to `dist/` and copies this README into it without
-the development section.
+the development section, using version-specific npm CDN URLs for its images.
 See the [demo source](https://github.com/inab/oeb-widgets-graphs/tree/main/src/demo)
 for sample data and local development examples.
 To explore the technical widgets, open the local demo, select **Technical
@@ -139,7 +139,7 @@ Each type expects its corresponding data structure; examples are linked below.
 Alternatively, a built UMD bundle can be loaded directly:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/inab/oeb-widgets-graphs@main/dist/oeb-widgets-graphs.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/oeb-widgets-graphs.umd.js"></script>
 ```
 
 ## Plot types

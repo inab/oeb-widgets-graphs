@@ -42,7 +42,7 @@ fs.writeFileSync(distPkgPath, JSON.stringify(distPkg, null, 2));
       const readme = source
         .replace(developmentLink, '')
         .replace(developmentSection, '')
-        .replaceAll('src="./public/', 'src="./');
+        .replaceAll('src="./public/', `src="https://cdn.jsdelivr.net/npm/${rootPkg.name}@${rootPkg.version}/`);
       fs.writeFileSync(path.join(distPath, file), readme);
     } else {
       fs.copyFileSync(src, path.join(distPath, file));

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./opeb_logo.gif" width="200" alt="OpenEBench logo" />
+  <img src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/opeb_logo.gif" width="200" alt="OpenEBench logo" />
 </p>
 
 <h1 align="center">OpenEBench Graph Widgets</h1>
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="./scatterplot-preview.gif" alt="Example scatter plot" />
+  <img src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/scatterplot-preview.gif" alt="Example scatter plot" />
 </p>
 
 ## Contents
@@ -109,7 +109,7 @@ Each type expects its corresponding data structure; examples are linked below.
 Alternatively, a built UMD bundle can be loaded directly:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/inab/oeb-widgets-graphs@main/dist/oeb-widgets-graphs.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/oeb-widgets-graphs.umd.js"></script>
 ```
 
 ## Plot types
@@ -131,7 +131,7 @@ are many participants, scroll the chart horizontally to see every label.
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/barplot.html) |
 [Example data](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/BARPLOT.json)
 
-<img width="320" height="240" alt="Bar plot example" src="./barplot-preview.gif" />
+<img width="320" height="240" alt="Bar plot example" src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/barplot-preview.gif" />
 
 ### Scatter plot
 
@@ -147,7 +147,7 @@ below the chart. The legend is scrollable so it remains inside the plot.
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/scatterplot.html) |
 [Example data](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT.json)
 
-<img width="320" height="240" alt="Scatter plot example" src="./scatterplot-preview.gif" />
+<img width="320" height="240" alt="Scatter plot example" src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/scatterplot-preview.gif" />
 
 ### Box plot
 
@@ -161,7 +161,7 @@ visible.
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/boxplot.html) |
 [Example data](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/BOXPLOT.json)
 
-<img width="320" height="240" alt="Box plot example" src="./boxplot-preview.gif" />
+<img width="320" height="240" alt="Box plot example" src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/boxplot-preview.gif" />
 
 ### Radar plot
 
@@ -187,7 +187,7 @@ Example data: [standard](https://github.com/inab/oeb-widgets-graphs/blob/main/sr
 
 **Standard radar**
 
-<img width="320" height="240" alt="Standard radar plot example" src="./radarplot-standard.gif" />
+<img width="320" height="240" alt="Standard radar plot example" src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/radarplot-standard.gif" />
 
 ### Line plot
 
@@ -218,7 +218,7 @@ The interquartile-range table instead pools all participant points on each axis.
 Example data: [ROC](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/LINEPLOT.json),
 [precision-recall](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/LINEPLOT_PRECISION_RECALL.json)
 
-<img width="320" height="240"  alt="Line plot example" src="./lineplot-preview.gif" />
+<img width="320" height="240"  alt="Line plot example" src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/lineplot-preview.gif" />
 
 ## Technical plots
 
@@ -290,7 +290,7 @@ normalized mode.
 The technical dashboard data uses a different representation and cannot be
 passed directly to `radar-plot`.
 
-<img width="320" height="240"  alt="Technical radar plot with participant filtering" src="./technical-radar.gif" />
+<img width="320" height="240"  alt="Technical radar plot with participant filtering" src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/technical-radar.gif" />
 
 ### Aggregated bar plot
 
@@ -330,7 +330,7 @@ missing measurements as `--`, never zero.
 The chart lists the normalization ranges below the table.
 Bars remain width-limited when one or two participants are selected.
 
-<img width="320" height="240"  alt="Aggregated bar plot with participant filtering" src="./aggregated-bars.gif" />
+<img width="320" height="240"  alt="Aggregated bar plot with participant filtering" src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/aggregated-bars.gif" />
 
 ### Metric bar plots
 
@@ -379,7 +379,7 @@ and zooming do not change the selected ordering.
 The charts adapt to the available width, wrapping into fewer columns on smaller
 screens. Bars are width-limited when one or two measurements are visible.
 
-<img width="320" height="240"  alt="Metric bar plots with independent ordering and axis controls" src="./metric-bars.gif" />
+<img width="320" height="240"  alt="Metric bar plots with independent ordering and axis controls" src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/metric-bars.gif" />
 
 The sample uses invented values for the same illustrative metrics as the
 technical radar, including accuracy. It does not establish that FastQC and

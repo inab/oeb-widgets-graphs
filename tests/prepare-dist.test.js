@@ -40,7 +40,14 @@ test('omits development instructions and their contents link from the package RE
   assert.doesNotMatch(readme, /nvm install|npm ci|npm run dev/);
   assert.match(readme, /^## Usage$/m);
   assert.match(readme, /npm install @inb\/oeb-widgets-graphs/);
-  assert.match(readme, /src="\.\/scatterplot-preview\.gif"/);
+  const sourceReadme = await readFile(join(root, 'README.md'), 'utf8');
+  const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+  const images = [...sourceReadme.matchAll(/src="\.\/public\/([^"]+)"/g)];
+  assert.ok(images.length > 0);
+  for (const [, image] of images) {
+    assert.ok(readme.includes(`src="https://cdn.jsdelivr.net/npm/${pkg.name}@${pkg.version}/${image}"`), image);
+  }
+  assert.doesNotMatch(readme, /src="\.\/(?:public\/)?[^"]+\.gif"/);
 
   await writeFile(join(root, 'README.md'), '# Missing development section\n');
   assert.throws(() => execFileSync(process.execPath, [join(root, 'scripts/prepare-dist.cjs')], { stdio: 'pipe' }));

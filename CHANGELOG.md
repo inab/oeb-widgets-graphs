@@ -4,6 +4,11 @@ Notable changes are recorded here. Entries for releases before 1.2.0 are not
 included; see the [GitHub history](https://github.com/inab/oeb-widgets-graphs/commits/main/)
 and [releases](https://github.com/inab/oeb-widgets-graphs/releases).
 
+## 1.3.1
+
+- Fixed preview images in the npm package README.
+- Pinned the README's CDN usage example to the npm package version.
+
 ## 1.3.0
 
 - Updated Plotly.js and Vite dependencies.
