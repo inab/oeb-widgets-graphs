@@ -4,10 +4,17 @@ Notable changes are recorded here. Entries for releases before 1.2.0 are not
 included; see the [GitHub history](https://github.com/inab/oeb-widgets-graphs/commits/main/)
 and [releases](https://github.com/inab/oeb-widgets-graphs/releases).
 
-## Unreleased
+## 1.3.0
 
 - Preserve package description, keywords, repository, homepage, issue tracker
   and author metadata in the distributable package.
+- Added standalone aggregated and per-metric technical bar widgets and a
+  technical demo combining them with the normalized radar.
+- Added participant filtering, metadata, ordering and per-chart axis controls
+  to the technical views.
+- Improved radar metric tooltips and participant selection, bar sizing and
+  labels, and scatter legend responsiveness.
+- Updated package usage examples, preview animations and synthetic demo data.
 
 ## 1.2.0
 

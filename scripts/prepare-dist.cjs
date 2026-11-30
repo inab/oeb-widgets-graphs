@@ -32,6 +32,11 @@ fs.writeFileSync(distPkgPath, JSON.stringify(distPkg, null, 2));
 ['README.md', 'LICENSE'].forEach(file => {
   const src = path.join(__dirname, '..', file);
   if (fs.existsSync(src)) {
-    fs.copyFileSync(src, path.join(distPath, file));
+    if (file === 'README.md') {
+      const readme = fs.readFileSync(src, 'utf8').replaceAll('src="./public/', 'src="./');
+      fs.writeFileSync(path.join(distPath, file), readme);
+    } else {
+      fs.copyFileSync(src, path.join(distPath, file));
+    }
   }
 });

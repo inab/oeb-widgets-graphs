@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { formatRadarDate } from '../src/radar-date.js';
 
 const source = (await readFile(new URL('../src/radar-plot.js', import.meta.url), 'utf8'))
   .replace(/^import .*$/gm, '')
@@ -24,6 +25,7 @@ vm.runInNewContext(source, {
   graphStyles: '',
   oebIcon: '',
   isBSC: () => false,
+  formatRadarDate,
   window: { customElements: { define(_name, component) { RadarPlot = component; } } },
 });
 

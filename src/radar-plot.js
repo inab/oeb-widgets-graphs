@@ -7,6 +7,8 @@ import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Tooltip } from './ui-tooltip.js';
 import { color } from 'd3';
+import { attachRadarMetricTooltips, canToggleRadarParticipant, hideParticipantLimitTooltip, radarMetricTooltipStyles, showParticipantLimitTooltip } from './radar-interactions.js';
+import { formatRadarDate, radarDate } from './radar-date.js';
 
 const GRAPH_CONFIG = {
     displayModeBar: false,
@@ -19,6 +21,7 @@ export class RadarPlot extends LitElement {
         return [
             plotlyStyles,
             graphStyles,
+            radarMetricTooltipStyles,
             css`
                 .scale-details { margin: 0 25px 20px; }
                 .scale-details summary { cursor: pointer; font-weight: 600; }
@@ -35,6 +38,7 @@ export class RadarPlot extends LitElement {
     static properties = {
         data: '',
         datasetId: '',
+        datasetModDate: { state: true },
         sorted: false,
         showAdditionalTable: false,
         tracesTable: [],
@@ -66,10 +70,19 @@ export class RadarPlot extends LitElement {
         this.datasetModDate = '';
         this.markerColors = ['(242, 131, 131, .6)', '(160, 191, 219, .6)', '(232, 167, 109, .6)', '(176, 132, 123, .6)', '(235, 155, 210, .6)', '(219, 219, 125, .6)', '(195, 169, 219, .6)', '(131, 214, 194, .6)', '(217, 215, 215, .6)', '(140, 216, 219, .6)', '(242, 153, 143, .6)', '(161, 227, 152, .6)'];
         this.markerColorsLines = ['#D62728', '#4981B6', '#FF7F0E', '#8C564B', '#E377C2', '#BCBD22', '#9467BD', '#0C9E7B', '#7F7F7F', '#31B8BD', '#FB8072', '#62D353'];
+        this.onLegendClick = event => {
+            const blocked = !canToggleRadarParticipant(this.graphDiv.data, event.curveNumber);
+            const tooltip = this.shadowRoot.querySelector('#radar-selection-tooltip');
+            if (blocked) showParticipantLimitTooltip(tooltip, event.event?.target ?? this.graphDiv);
+            else hideParticipantLimitTooltip(tooltip);
+            return blocked ? false : true;
+        };
+        this.onAfterPlot = () => this.updateMetricTooltips();
     }
 
     attributeChangedCallback(name, oldVal, newVal) {
         this.data = JSON.parse(newVal);
+        this.datasetModDate = radarDate(this.data);
         super.attributeChangedCallback(name, oldVal, JSON.parse(newVal));
     }
 
@@ -83,7 +96,6 @@ export class RadarPlot extends LitElement {
 
     firstUpdated() {
         this.datasetId = this.data._id ?? this.data.series_type;
-        this.datasetModDate = this.data.visualization.dates?.modification ?? '';
         this.representations = this.data.visualization?.representations[0].metrics_series;
         
         const dataObj = {
@@ -182,7 +194,7 @@ export class RadarPlot extends LitElement {
                 font: {
                     size: 16,
                 },
-                itemdoubleclick: "toggle",
+                itemdoubleclick: false,
             },
             polar: {
                 radialaxis: {
@@ -309,6 +321,11 @@ export class RadarPlot extends LitElement {
         let layout = this.layout;
 
         Plotly.newPlot(this.graphDiv, this.traces, layout, GRAPH_CONFIG).then((gd) => {
+            gd.removeListener('plotly_legendclick', this.onLegendClick);
+            gd.removeListener('plotly_afterplot', this.onAfterPlot);
+            gd.on('plotly_legendclick', this.onLegendClick);
+            gd.on('plotly_afterplot', this.onAfterPlot);
+            this.updateMetricTooltips();
             // Animate traces from opacity 0 to 1
             Plotly.animate(gd, {
                 data: this.traces,
@@ -326,16 +343,30 @@ export class RadarPlot extends LitElement {
         });
     }
 
-    formatDateString(dateString) {
-        if(dateString === '') {
-            return "";
-        }
-        const date = new Date(dateString);
-        return date.toLocaleString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
+    updateMetricTooltips() {
+        const tooltip = this.shadowRoot.querySelector('#radar-metric-tooltip');
+        if (!this.graphDiv || !tooltip) return;
+        attachRadarMetricTooltips(this.graphDiv, tooltip, metricId => {
+            const spec = this.getMetricSpec(metricId);
+            if (!spec.metric_id) return null;
+            const records = this.data.challenge_participants;
+            const participants = [...new Set(records.map(record => record.label))];
+            return {
+                title: spec.title || metricId,
+                values: participants.map(label => {
+                    const values = records.filter(record => record.label === label && record.metric_id === metricId)
+                        .map(record => record.values[0].v);
+                    const value = values.length ? values.map(item => `${item}${spec.unit ? ` ${spec.unit}` : ''}`).join(', ') : '--';
+                    const trace = this.graphDiv.data.find(item => item.name === label);
+                    const hidden = trace && (trace.visible === false || trace.visible === 'legendonly');
+                    return `${label}${hidden ? ' (hidden)' : ''}: ${value}`;
+                }),
+            };
         });
+    }
+
+    formatDateString(dateString) {
+        return formatRadarDate(dateString).label;
     }
 
     getImagePosition() {
@@ -382,19 +413,22 @@ export class RadarPlot extends LitElement {
     }
 
     render() {
+        const date = formatRadarDate(this.datasetModDate);
         return html`
             <div class="bar-plot oeb-graph">
                 <div class="graph-row" id="graph-filters">
                     <div class="col-8">
                     </div>
                 </div>
-                <p class="legend-hint">Click a participant in the legend to show or hide it.</p>
+                <p class="legend-hint">Click a participant in the legend to show or hide it; at least one must remain visible. Hover or focus a metric label to see all participant values.</p>
                 ${this.normalized ? html`
                     <p class="legend-hint">Each metric uses its own scale and bounds, mapped to a shared 0–1 chart scale. See metric scales below the chart.</p>
                 ` : ''}
                 <div class="graph-row" id="todownload">
                     <div class=${ this.isSorted ? 'col-8': 'col-12' } id="chartCapture">
                         <div class="chart" id="radar-chart"></div>
+                        <div id="radar-metric-tooltip" class="radar-metric-tooltip" role="tooltip" hidden></div>
+                        <div id="radar-selection-tooltip" class="radar-metric-tooltip" role="tooltip" aria-live="polite" hidden>At least one participant must remain visible.</div>
                         ${this.normalized ? html`
                             <details class="scale-details" open>
                                 <summary>Metric scales and bounds</summary>
@@ -425,8 +459,8 @@ export class RadarPlot extends LitElement {
                                     <tr>
                                         <th class="first-th">Dataset ID</th>
                                         <td>${ this.datasetId }</td>
-                                        ${this.datasetModDate != '' ? html `<th>Last Update</th>` : '' }
-                                        ${this.datasetModDate != '' ? html `<td class="last-td">${ this.formatDateString(this.datasetModDate) }</td>` : ''}
+                                        <th>Last Update</th>
+                                        <td class="last-td">${date.invalid ? html`<span role="alert">${date.label}</span>` : date.label}</td>
                                     </tr>
                                 </tbody>
                             </table>

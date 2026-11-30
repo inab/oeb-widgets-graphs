@@ -1,0 +1,33 @@
+{
+  "_id": "SYNTHETIC_BAR_MANY",
+  "dates": { "modification": "2024-01-01T00:00:00Z" },
+  "inline_data": {
+    "challenge_participants": [
+      { "tool_id": "Participant_01_long_descriptive_workflow_name", "metric_value": 5.1, "stderr": 0 },
+      { "tool_id": "Participant_02_long_descriptive_workflow_name", "metric_value": 7.2, "stderr": 0 },
+      { "tool_id": "Participant_03_long_descriptive_workflow_name", "metric_value": 4.3, "stderr": 0 },
+      { "tool_id": "Participant_04_long_descriptive_workflow_name", "metric_value": 8.4, "stderr": 0 },
+      { "tool_id": "Participant_05_long_descriptive_workflow_name", "metric_value": 3.5, "stderr": 0 },
+      { "tool_id": "Participant_06_long_descriptive_workflow_name", "metric_value": 9.6, "stderr": 0 },
+      { "tool_id": "Participant_07_long_descriptive_workflow_name", "metric_value": 6.7, "stderr": 0 },
+      { "tool_id": "Participant_08_long_descriptive_workflow_name", "metric_value": 2.8, "stderr": 0 },
+      { "tool_id": "Participant_09_long_descriptive_workflow_name", "metric_value": 7.9, "stderr": 0 },
+      { "tool_id": "Participant_10_long_descriptive_workflow_name", "metric_value": 5.2, "stderr": 0 },
+      { "tool_id": "Participant_11_long_descriptive_workflow_name", "metric_value": 4.4, "stderr": 0 },
+      { "tool_id": "Participant_12_long_descriptive_workflow_name", "metric_value": 8.6, "stderr": 0 },
+      { "tool_id": "Participant_13_long_descriptive_workflow_name", "metric_value": 1.8, "stderr": 0 },
+      { "tool_id": "Participant_14_long_descriptive_workflow_name", "metric_value": 6.1, "stderr": 0 },
+      { "tool_id": "Participant_15_long_descriptive_workflow_name", "metric_value": 9.3, "stderr": 0 },
+      { "tool_id": "Participant_16_long_descriptive_workflow_name", "metric_value": 3.6, "stderr": 0 },
+      { "tool_id": "Participant_17_long_descriptive_workflow_name", "metric_value": 7.4, "stderr": 0 },
+      { "tool_id": "Participant_18_long_descriptive_workflow_name", "metric_value": 4.8, "stderr": 0 },
+      { "tool_id": "Participant_19_long_descriptive_workflow_name", "metric_value": 8.1, "stderr": 0 },
+      { "tool_id": "Participant_20_long_descriptive_workflow_name", "metric_value": 2.4, "stderr": 0 },
+      { "tool_id": "Participant_21_long_descriptive_workflow_name", "metric_value": 6.9, "stderr": 0 },
+      { "tool_id": "Participant_22_long_descriptive_workflow_name", "metric_value": 5.8, "stderr": 0 },
+      { "tool_id": "Participant_23_long_descriptive_workflow_name", "metric_value": 1.2, "stderr": 0 },
+      { "tool_id": "Participant_24_long_descriptive_workflow_name", "metric_value": 9.1, "stderr": 0 }
+    ],
+    "visualization": { "metric": "Example metric", "type": "bar-plot" }
+  }
+}

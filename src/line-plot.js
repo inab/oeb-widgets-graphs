@@ -8,6 +8,7 @@ import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import regression from 'regression';
 import { getComparableAreas, rankAreas, compareAreasToMean, meanArea } from './line-statistics.js';
+import { hideParticipantLimitTooltip, radarMetricTooltipStyles, showParticipantLimitTooltip } from './radar-interactions.js';
 
 const GRAPH_CONFIG = {
   displayModeBar: false,
@@ -19,7 +20,8 @@ export class LinePlot extends LitElement {
   static get styles() {
     return [
       plotlyStyles,
-      graphStyles
+      graphStyles,
+      radarMetricTooltipStyles
     ];
   }
 
@@ -33,7 +35,6 @@ export class LinePlot extends LitElement {
     showInterquartileTable: false,
     showTrend: false,
     classificationNotice: { state: true },
-    selectionNotice: { state: true },
     showRandomClassifier: { state: true },
     viewSelected: "No Classification",
     mode: "linesmarkers",
@@ -55,7 +56,6 @@ export class LinePlot extends LitElement {
     this.averageData = [];
     this.interquartileData = [];
     this.classificationNotice = '';
-    this.selectionNotice = '';
     this.showRandomClassifier = false;
     this.onLegendClick = (event) => {
       if (event.curveNumber < this.participantCount) {
@@ -63,11 +63,11 @@ export class LinePlot extends LitElement {
         const trace = participants[event.curveNumber];
         const visible = item => item.visible !== 'legendonly' && item.visible !== false;
         if (visible(trace) && participants.filter(visible).length <= 1) {
-          this.selectionNotice = 'At least one participant must remain visible.';
+          showParticipantLimitTooltip(this.shadowRoot.querySelector('#participant-limit-tooltip'), event.event?.target ?? this.graphDiv);
           return false;
         }
       }
-      this.selectionNotice = '';
+      hideParticipantLimitTooltip(this.shadowRoot.querySelector('#participant-limit-tooltip'));
     };
     this.modeText = {
       lines: "lines",
@@ -339,7 +339,7 @@ export class LinePlot extends LitElement {
     this.tableColumn = this.shadowRoot.querySelector('#table-column');
     this.benchmarkingTable = this.shadowRoot.querySelector('#benchmarkingTable');
     if (changedProperties.size && [...changedProperties.keys()].every(
-      property => property === 'classificationNotice' || property === 'selectionNotice'
+      property => property === 'classificationNotice'
     )) {
       return;
     }
@@ -445,7 +445,6 @@ export class LinePlot extends LitElement {
       range = result.range;
     }
     this.classificationNotice = '';
-    this.selectionNotice = '';
     this.resetQuartileTable();
     this.layout.annotations = this.getAucAnnotations();
     if (view === 'default') {
@@ -1085,12 +1084,6 @@ export class LinePlot extends LitElement {
         ${this.showRandomClassifier ? html`
           <p class="legend-hint">The dotted random-classifier line is a chance baseline for ROC curves (true positive rate equals false positive rate), not a participant.</p>
         ` : ''}
-        ${this.selectionNotice ? html`
-          <div class="selection-notice" role="status">
-            ${this.selectionNotice}
-            <button type="button" @click=${() => { this.selectionNotice = ''; }}>Dismiss</button>
-          </div>
-        ` : ''}
         ${this.classificationNotice ? html`
           <div class="selection-notice" role="status">
             ${this.classificationNotice}
@@ -1100,6 +1093,7 @@ export class LinePlot extends LitElement {
         <div class="graph-row" id="todownload">
           <div class=${ this.sorted ? 'col-8': 'col-12' } id="chartCapture">
             <div class="chart" id="line-chart"></div>
+            <div id="participant-limit-tooltip" class="radar-metric-tooltip" role="tooltip" aria-live="polite" hidden></div>
             <div class="info-table">
               <table class="custom-table">
                 <tbody>

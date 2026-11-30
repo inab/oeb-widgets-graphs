@@ -2,6 +2,7 @@ import {html, css, LitElement} from 'lit';
 import { Task } from '@lit/task';
 
 import { WidgetElement } from '../widget-element.js';
+import './technical-dashboard.js';
 import { OebLoader } from '../oeb-loader.js';
 import { fetchDataInfo } from '../utils.js';
 
@@ -13,6 +14,8 @@ export default class WidgetTest extends LitElement {
         ] },
         { label: 'Bar plot', description: 'One metric compared across participants, with quartile classification.', samples: [
             { label: 'Default', file: 'BARPLOT.json', description: 'Positive values, highest ranked first.' },
+            { label: 'One participant', file: 'BARPLOT_SINGLE.json', description: 'Synthetic example with one participant and a long name.' },
+            { label: 'Many participants', file: 'BARPLOT_MANY.json', description: 'Synthetic example with many participants and long names.' },
             { label: 'Mixed signs', file: 'BARPLOT_NEGATIVE_MIXED.json', description: 'Bars above and below the zero baseline.' },
             { label: 'All negative', file: 'BARPLOT_NEGATIVE_ALL.json', description: 'Every value below zero.' },
             { label: 'Minimize', file: 'BARPLOT_MINIMIZE.json', description: 'Lower is better: ranked lowest first. Use "Reverse Order" after sorting to invert.' },
@@ -32,7 +35,9 @@ export default class WidgetTest extends LitElement {
         ] },
         { label: 'Radar plot', description: 'Several metrics per tool on a common center.', samples: [
             { label: 'Standard', file: 'RADARPLOT.json', description: 'Raw values, no normalization (metrics on similar scales).' },
-            { label: 'Technical (normalized)', file: 'RADARPLOT_TECHNICAL.json', description: 'Per-axis 0-1 normalization with log scale for RAM, runtime, I/O and throughput.' },
+        ] },
+        { label: 'Technical plots', description: 'Compare the same setup-and-tool participants in three views.', samples: [
+            { label: 'Synthetic example', file: 'AGGREGATED_BARPLOT.json', description: 'Invented values and illustrative shared metrics; real measurement definitions must be verified before comparison.' },
         ] },
     ];
 
@@ -63,6 +68,8 @@ export default class WidgetTest extends LitElement {
             type = 'line-plot'
         } else if(visualization.representations && visualization.representations[0].type && visualization.representations[0].type === 'radar-plot') {
             type = 'radar-plot'
+        } else if(visualization.representations && visualization.representations[0].type === 'technical-raw-plot') {
+            type = 'technical-raw-plot'
         }
 
         if(type == 'radar-plot') {
@@ -156,6 +163,8 @@ export default class WidgetTest extends LitElement {
             };
             dataObj = data;
 
+        } else if(type === 'technical-raw-plot') {
+            dataObj = data;
         } else if(type === 'line-plot') {
             dataObj.inline_data.challenge_participants = data.inline_data.challenge_participants;
 
@@ -223,7 +232,9 @@ export default class WidgetTest extends LitElement {
                     initial: () => html`<oeb-loader></oeb-loader>`,
                     pending: () => html`<oeb-loader></oeb-loader>`,
                     complete: ( dataResult ) =>{
-                        return html`
+                        return this.visualizationType === 'technical-raw-plot'
+                            ? html`<technical-dashboard .data=${JSON.parse(dataResult)}></technical-dashboard>`
+                            : html`
                             <widget-element
                                 data = ${ dataResult }
                                 type = ${ this.visualizationType }>
