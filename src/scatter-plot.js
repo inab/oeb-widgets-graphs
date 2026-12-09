@@ -18,6 +18,8 @@ const GRAPH_CONFIG = {
     hovermode: false
 };
 
+const NO_OPTIMAL_CORNER_MESSAGE = 'No optimal corner chosen in this dataset.';
+
 export class ScatterPlot extends LitElement {
     static get styles() {
         return [
@@ -266,6 +268,8 @@ export class ScatterPlot extends LitElement {
         this.visualizationData = data.visualization;
         this.originalData = this.data;
         this.optimalview = data.visualization.optimization !== undefined ? data.visualization.optimization : null;
+        this.isOptimal = this.optimalview != null;
+        this.optimal = this.isOptimal ? 'yes' : 'no';
         this.challengeParticipants = data.challenge_participants;
 
         // Data for the Pareto frontier and Quartile
@@ -394,6 +398,9 @@ export class ScatterPlot extends LitElement {
     }
 
     toggleView() {
+        if (this.optimalview == null) {
+            return;
+        }
         this.isOptimal = !this.isOptimal;
         this.optimal = this.isOptimal ? 'yes' : 'no';
         if (this.isOptimal) {
@@ -1410,6 +1417,9 @@ export class ScatterPlot extends LitElement {
     }
 
     setClassificationView(classificationType) {
+        if (classificationType !== 'noClassification' && this.optimalview == null) {
+            return;
+        }
         if (classificationType === 'toggleKmeansVisibility' && this.dataPoints.length < 4) {
             this.selectionNotice = 'K-means requires at least four participants.';
             return;
@@ -1783,40 +1793,51 @@ export class ScatterPlot extends LitElement {
                 <div class="graph-row" id="graph-filters">
                     <div class="col-8">
                         <div class="btn-group btn-graphs" role="group" aria-label="">
-                            <div class="dropdown classification-dropdown">
-                                <button type="button" class="btn dropbtn first-btn">
+                            <div class="dropdown classification-dropdown ${this.optimalview == null ? 'unavailable' : ''}"
+                                title="${this.optimalview == null ? NO_OPTIMAL_CORNER_MESSAGE : ''}">
+                                <button type="button" class="btn dropbtn first-btn"
+                                    ?disabled=${this.optimalview == null}
+                                    aria-label="${this.optimalview == null ? `Classification unavailable. ${NO_OPTIMAL_CORNER_MESSAGE}` : 'Classification'}">
                                     <span>${ this.viewSelected }</span>
                                     <div class="btn-icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                                         <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
                                     </div>
                                 </button>
-                                <div class="dropdown-content">
-                                    <div class="${ this.viewDefault ? 'active disabled' : '' }"
-                                        @click="${() => this.setClassificationView('noClassification') }">
-                                        ${ this.viewText.noClassification }
-                                    </div>
-                                    ${ this.challengeParticipants.length > 1 ? html`
-                                        <div class="${ this.viewSquare ? 'active disabled' : '' }"
-                                            @click="${() => this.setClassificationView('toggleQuartilesVisibility') }">
-                                             ${ this.viewText.square }
-                                    </div>
-                                    ` : '' }
-                                    <div class="${ this.viewDiagonal ? 'active disabled' : '' }"
-                                        @click="${() => this.setClassificationView('toggleDiagonalQuartile') }">
-                                        ${ this.viewText.diagonal }
-                                    </div>
-                                    <div class="${ this.viewKmeans ? 'active disabled' : '' }"
-                                        @click="${() => this.setClassificationView('toggleKmeansVisibility') }">
-                                        ${ this.viewText.kmeans }
-                                    </div>
-                                </div>
+                                ${this.optimalview != null ? html`
+                                        <div class="dropdown-content">
+                                            <div class="${ this.viewDefault ? 'active disabled' : '' }"
+                                                @click="${() => this.setClassificationView('noClassification') }">
+                                                ${ this.viewText.noClassification }
+                                            </div>
+                                            ${ this.challengeParticipants.length > 1 ? html`
+                                                <div class="${ this.viewSquare ? 'active disabled' : '' }"
+                                                    @click="${() => this.setClassificationView('toggleQuartilesVisibility') }">
+                                                    ${ this.viewText.square }
+                                                </div>
+                                            ` : '' }
+                                            <div class="${ this.viewDiagonal ? 'active disabled' : '' }"
+                                                @click="${() => this.setClassificationView('toggleDiagonalQuartile') }">
+                                                ${ this.viewText.diagonal }
+                                            </div>
+                                            <div class="${ this.viewKmeans ? 'active disabled' : '' }"
+                                                @click="${() => this.setClassificationView('toggleKmeansVisibility') }">
+                                                ${ this.viewText.kmeans }
+                                            </div>
+                                        </div>
+                                ` : ''}
                             </div>
                             <div class="view-switch" role="group" aria-label="Chart view">
                                 <span class="view-switch-label">View</span>
                                 <button type="button" class="btn view-option" aria-pressed="${!this.isOptimal}"
                                     @click="${() => this.isOptimal && this.toggleView()}">Original</button>
-                                <button type="button" class="btn view-option" aria-pressed="${this.isOptimal}"
-                                    @click="${() => !this.isOptimal && this.toggleView()}">Optimal</button>
+                                <span
+                                        class="view-option-disabled ${this.optimalview == null ? 'disabled' : ''}"
+                                        title="${this.optimalview == null ? NO_OPTIMAL_CORNER_MESSAGE : ''}">
+                                        <button type="button" class="btn view-option" aria-pressed="${this.isOptimal}"
+                                            ?disabled=${this.optimalview == null}
+                                            aria-label="${this.optimalview == null ? `Optimal view unavailable. ${NO_OPTIMAL_CORNER_MESSAGE}` : 'Optimal'}"
+                                            @click="${() => !this.isOptimal && this.toggleView()}">Optimal</button>
+                                </span>
                             </div>
                             <button type="button" id="resetBtn" class="btn btn-secondary"
                                 @click="${ this.resetChart }">

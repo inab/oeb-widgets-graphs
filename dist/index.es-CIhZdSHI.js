@@ -4335,7 +4335,7 @@ var Yr = class {
 				i = l instanceof Zr ? l : l[c];
 			}
 		} else i = e.glyphs[r];
-		return i ||= e.missingGlyph, i;
+		return i ||= e.missingGlyph;
 	}
 	getText() {
 		return "";
@@ -5036,7 +5036,7 @@ var Ei = class extends Qr {
 				var c = r[4], l = r[5], u = r[4] + l, d = Math.PI / 180;
 				if (Math.abs(c - u) < d && (d = Math.abs(c - u)), a = this.getPointOnEllipticalArc(r[0], r[1], r[2], r[3], c, 0), l < 0) for (s = c - d; s > u; s -= d) o = this.getPointOnEllipticalArc(r[0], r[1], r[2], r[3], s, 0), i += this.getLineLength(a.x, a.y, o.x, o.y), a = o;
 				else for (s = c + d; s < u; s += d) o = this.getPointOnEllipticalArc(r[0], r[1], r[2], r[3], s, 0), i += this.getLineLength(a.x, a.y, o.x, o.y), a = o;
-				return o = this.getPointOnEllipticalArc(r[0], r[1], r[2], r[3], u, 0), i += this.getLineLength(a.x, a.y, o.x, o.y), i;
+				return o = this.getPointOnEllipticalArc(r[0], r[1], r[2], r[3], u, 0), i += this.getLineLength(a.x, a.y, o.x, o.y);
 		}
 		return 0;
 	}

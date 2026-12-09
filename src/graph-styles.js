@@ -1373,6 +1373,25 @@ export const graphStyles = css`
         padding: 6px 9px;
     }
 
+    .view-option-disabled {
+        display: inline-flex;
+    }
+
+    .view-option-disabled.disabled,
+    .scatter-plot .classification-dropdown.unavailable {
+        cursor: not-allowed;
+    }
+
+    .view-option-disabled.disabled .view-option,
+    .scatter-plot .classification-dropdown.unavailable .dropbtn {
+        pointer-events: none;
+        opacity: 0.5;
+    }
+
+    .scatter-plot .classification-dropdown.unavailable:hover .btn-icon-wrapper svg {
+        transform: none;
+    }
+
     .btn-group.btn-graphs .view-option[aria-pressed="true"] {
         background: #0b579f;
         color: white;

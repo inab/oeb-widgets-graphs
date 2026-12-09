@@ -139,7 +139,7 @@ Each type expects its corresponding data structure; examples are linked below.
 Alternatively, a built UMD bundle can be loaded directly:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.1/oeb-widgets-graphs.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.2/oeb-widgets-graphs.umd.js"></script>
 ```
 
 ## Plot types
@@ -168,14 +168,17 @@ are many participants, scroll the chart horizontally to see every label.
 Compares participants on two metrics. Available classifications include square
 quartiles, diagonal quartiles based on distance from the optimal corner, and
 K-means clustering. The view selector shows the active axis range; changing
-views preserves the selected participants.
+views preserves the selected participants. Classification and the Optimal view
+require `visualization.optimization` to define an optimal corner. If it is
+missing, those options are disabled and explain why on hover.
 At least one participant must remain visible; K-means needs at least four
 participants. A message explains when a selection reaches the limit.
 On narrow screens or in narrow containers, the classification table moves
 below the chart. The legend is scrollable so it remains inside the plot.
 
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/scatterplot.html) |
-[Example data](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT.json)
+[Example data](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT.json) |
+[No optimization example](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT_NO_OPTIMIZATION.json)
 
 <img width="320" height="240" alt="Scatter plot example" src="./public/scatterplot-preview.gif" />
 

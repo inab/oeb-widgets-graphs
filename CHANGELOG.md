@@ -4,6 +4,13 @@ Notable changes are recorded here. Entries for releases before 1.2.0 are not
 included; see the [GitHub history](https://github.com/inab/oeb-widgets-graphs/commits/main/)
 and [releases](https://github.com/inab/oeb-widgets-graphs/releases).
 
+## 1.3.2
+
+- Disabled scatter plot classification and the Optimal view when no optimal
+  corner is defined, with an explanation and a demo example.
+- Updated the transitive DOMPurify dependency to address security advisories
+  and updated Vite.
+
 ## 1.3.1
 
 - Fixed preview images in the npm package README.

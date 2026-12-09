@@ -26,6 +26,7 @@ export default class WidgetTest extends LitElement {
             { label: 'Bottom-right', file: 'SCATTERPLOT_BOTTOM_RIGHT.json', description: 'X maximize, Y minimize.' },
             { label: 'Bottom-left', file: 'SCATTERPLOT_BOTTOM_LEFT.json', description: 'Both metrics minimize.' },
             { label: 'Negative values', file: 'SCATTERPLOT_NEGATIVE.json', description: 'Points in all four quadrants around zero.' },
+            { label: 'No optimal corner', file: 'SCATTERPLOT_NO_OPTIMIZATION.json', description: 'No optimization defined: classification and optimal view are disabled.' },
         ] },
         { label: 'Box plot', description: 'Distribution of a metric per participant.', samples: [
             { label: 'Minimum', file: 'BOXPLOT.json', description: 'Optimization "minimum": sorted by lowest median first.' },
