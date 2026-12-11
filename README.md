@@ -102,6 +102,10 @@ npm run build
 
 The build writes the package to `dist/` and copies this README into it without
 the development section, using version-specific npm CDN URLs for its images.
+To publish a new version, update the version first, then run
+`npm run publish:package`. This builds and publishes `dist/`; do not publish
+the repository root. To inspect the package without publishing, run
+`npm run build` followed by `npm pack ./dist --dry-run`.
 See the [demo source](https://github.com/inab/oeb-widgets-graphs/tree/main/src/demo)
 for sample data and local development examples.
 To explore the technical widgets, open the local demo, select **Technical
@@ -139,7 +143,7 @@ Each type expects its corresponding data structure; examples are linked below.
 Alternatively, a built UMD bundle can be loaded directly:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.2/oeb-widgets-graphs.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.3/oeb-widgets-graphs.umd.js"></script>
 ```
 
 ## Plot types

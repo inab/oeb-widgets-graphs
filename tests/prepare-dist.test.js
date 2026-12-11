@@ -52,3 +52,32 @@ test('omits development instructions and their contents link from the package RE
   await writeFile(join(root, 'README.md'), '# Missing development section\n');
   assert.throws(() => execFileSync(process.execPath, [join(root, 'scripts/prepare-dist.cjs')], { stdio: 'pipe' }));
 });
+
+test('packs the prepared distribution and rejects packing the repository root', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'oeb-pack-test-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'scripts'));
+  await mkdir(join(root, 'dist'));
+  for (const file of ['package.json', 'README.md', 'LICENSE', 'scripts/prepare-dist.cjs', 'scripts/reject-root-package.cjs']) {
+    await copyFile(fileURLToPath(new URL(`../${file}`, import.meta.url)), join(root, file));
+  }
+  for (const file of ['oeb-widgets-graphs.es.js', 'oeb-widgets-graphs.umd.js', 'chunk.js']) {
+    await writeFile(join(root, 'dist', file), '// build output\n');
+  }
+  execFileSync(process.execPath, [join(root, 'scripts/prepare-dist.cjs')]);
+
+  for (const command of ['pack', 'publish']) {
+    assert.throws(
+      () => execFileSync('npm', [command, '--dry-run'], { cwd: root, stdio: 'pipe' }),
+      error => /Do not pack or publish the repository root/.test(error.stderr.toString())
+    );
+  }
+  const output = JSON.parse(execFileSync('npm', ['pack', './dist', '--dry-run', '--json'], { cwd: root, encoding: 'utf8' }));
+  const pack = Array.isArray(output) ? output[0] : Object.values(output)[0];
+  const files = pack.files.map(file => file.path);
+  const manifest = JSON.parse(await readFile(join(root, 'dist/package.json'), 'utf8'));
+  for (const entry of [manifest.main, manifest.module, manifest.exports['.'].import, manifest.exports['.'].require, 'chunk.js']) {
+    assert.ok(files.includes(entry.replace(/^\.\//, '')), entry);
+  }
+  assert.doesNotMatch(await readFile(join(root, 'dist/README.md'), 'utf8'), /^## Development$/m);
+});

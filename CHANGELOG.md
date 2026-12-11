@@ -4,6 +4,11 @@ Notable changes are recorded here. Entries for releases before 1.2.0 are not
 included; see the [GitHub history](https://github.com/inab/oeb-widgets-graphs/commits/main/)
 and [releases](https://github.com/inab/oeb-widgets-graphs/releases).
 
+## 1.3.3
+
+- Fixed the npm publishing workflow to package the built entry points and
+  omit development instructions from the published README.
+
 ## 1.3.2
 
 - Disabled scatter plot classification and the Optimal view when no optimal
