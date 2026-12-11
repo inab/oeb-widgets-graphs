@@ -70,7 +70,7 @@ The main dependencies and their declared version ranges are:
 | [html2canvas](https://html2canvas.hertzen.com/) | `^1.4.1` | HTML capture for exports |
 | [simple-statistics](https://simple-statistics.github.io/) | `^8.0.0` | Statistical calculations |
 | [pareto-frontier](https://www.npmjs.com/package/pareto-frontier) | `^1.1.1` | Pareto frontier calculations |
-| [Vite](https://vite.dev/) | `^8.4.0` | Development server and build tool |
+| [Vite](https://vite.dev/) | `^8.4.2` | Development server and build tool |
 
 These are ranges, not exact installed versions. See
 [`package.json`](https://github.com/inab/oeb-widgets-graphs/blob/main/package.json)
