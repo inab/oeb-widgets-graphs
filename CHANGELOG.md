@@ -4,8 +4,22 @@ Notable changes are recorded here. Entries for releases before 1.2.0 are not
 included; see the [GitHub history](https://github.com/inab/oeb-widgets-graphs/commits/main/)
 and [releases](https://github.com/inab/oeb-widgets-graphs/releases).
 
+## 1.3.2
+
+- Disabled scatter plot classification and the Optimal view when no optimal
+  corner is defined, with an explanation and a demo example.
+- Updated the transitive DOMPurify dependency to address security advisories
+  and updated Vite.
+
+## 1.3.1
+
+- Fixed preview images in the npm package README.
+- Pinned the README's CDN usage example to the npm package version.
+
 ## 1.3.0
 
+- Updated Plotly.js and Vite dependencies.
+- Expanded npm keywords and updated README badges.
 - Preserve package description, keywords, repository, homepage, issue tracker
   and author metadata in the distributable package.
 - Added standalone aggregated and per-metric technical bar widgets and a

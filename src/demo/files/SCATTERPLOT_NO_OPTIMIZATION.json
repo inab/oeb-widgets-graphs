@@ -1,0 +1,43 @@
+{
+  "_id": "OEBDTEST_SCATTER_NO_OPT",
+  "dates": {
+    "modification": "2026-12-09T00:00:00Z"
+  },
+  "inline_data": {
+    "challenge_participants": [
+      {
+        "tool_id": "Tool_A",
+        "metric_x": 12,
+        "stderr_x": 0,
+        "metric_y": 0.72,
+        "stderr_y": 0
+      },
+      {
+        "tool_id": "Tool_B",
+        "metric_x": 18,
+        "stderr_x": 0,
+        "metric_y": 0.91,
+        "stderr_y": 0
+      },
+      {
+        "tool_id": "Tool_C",
+        "metric_x": 25,
+        "stderr_x": 0,
+        "metric_y": 0.83,
+        "stderr_y": 0
+      },
+      {
+        "tool_id": "Tool_D",
+        "metric_x": 30,
+        "stderr_x": 0,
+        "metric_y": 0.68,
+        "stderr_y": 0
+      }
+    ],
+    "visualization": {
+      "type": "2D-plot",
+      "x_axis": "Processing time",
+      "y_axis": "Quality score"
+    }
+  }
+}

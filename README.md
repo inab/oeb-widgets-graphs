@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/inab/oeb-widgets-graphs/blob/b67955da608e66e105fcef54b7da4d2818f18d69/docs/assets/image/opeb_logo.gif?raw=true" width="200" alt="OpenEBench logo" />
+  <img src="./public/opeb_logo.gif" width="200" alt="OpenEBench logo" />
 </p>
 
 <h1 align="center">OpenEBench Graph Widgets</h1>
@@ -10,13 +10,15 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@inb/oeb-widgets-graphs"><img src="https://img.shields.io/npm/v/%40inb%2Foeb-widgets-graphs?label=npm%20published" alt="Published npm version" /></a>
+  <a href="https://www.npmjs.com/package/@inb/oeb-widgets-graphs"><img src="https://img.shields.io/npm/dm/%40inb%2Foeb-widgets-graphs" alt="Monthly npm downloads" /></a>
+  <a href="https://inab.github.io/oeb-widgets-graphs/"><img src="https://img.shields.io/badge/docs-examples-blue" alt="Documentation and examples" /></a>
   <a href="https://github.com/inab/oeb-widgets-graphs/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache 2.0" /></a>
   <a href="https://nodejs.org/en/about/previous-releases"><img src="https://img.shields.io/badge/Node.js-26%20LTS%20recommended-339933" alt="Node.js 26 LTS recommended" /></a>
   <img src="https://img.shields.io/github/languages/code-size/inab/oeb-widgets-graphs" alt="GitHub code size" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/scatterplot-preview.gif" alt="Example scatter plot" />
+  <img src="./public/scatterplot-preview.gif" alt="Example scatter plot" />
 </p>
 
 ## Contents
@@ -59,7 +61,7 @@ tested with Node.js 24.
 | Dependency | Version range | Purpose |
 | --- | --- | --- |
 | [Lit](https://lit.dev/) | `^3.3.3` | Web components |
-| [Plotly.js](https://plotly.com/javascript/) | `^4.3.0` | Chart rendering |
+| [Plotly.js](https://plotly.com/javascript/) | `^4.3.1` | Chart rendering |
 | [D3](https://d3js.org/) | `^7.9.2` | Data visualization utilities |
 | [Bootstrap](https://getbootstrap.com/) | `^5.3.9` | UI styles |
 | [jsPDF](https://github.com/parallax/jsPDF) | `^4.2.1` | PDF export |
@@ -67,7 +69,7 @@ tested with Node.js 24.
 | [html2canvas](https://html2canvas.hertzen.com/) | `^1.4.1` | HTML capture for exports |
 | [simple-statistics](https://simple-statistics.github.io/) | `^8.0.0` | Statistical calculations |
 | [pareto-frontier](https://www.npmjs.com/package/pareto-frontier) | `^1.1.1` | Pareto frontier calculations |
-| [Vite](https://vite.dev/) | `^8.3.8` | Development server and build tool |
+| [Vite](https://vite.dev/) | `^8.4.2` | Development server and build tool |
 
 These are declared ranges; see `package-lock.json` for locked versions.
 
@@ -90,7 +92,12 @@ the examples listed below. Run the focused statistics tests with
 npm run build
 ```
 
-The build produces the package in `dist` and copies this README into it.
+The build writes the package to `dist/` and copies this README into it without
+the development section, using version-specific npm CDN URLs for its images.
+See the [demo source](https://github.com/inab/oeb-widgets-graphs/tree/main/src/demo)
+for sample data and local development examples.
+To explore the technical widgets, open the local demo, select **Technical
+plots**, and choose a view using the chips.
 Changing the source version does not publish a new npm release.
 
 ## Usage
@@ -125,7 +132,7 @@ Each type expects its corresponding data structure; examples are linked below.
 Alternatively, a built UMD bundle can be loaded directly:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/inab/oeb-widgets-graphs@main/dist/oeb-widgets-graphs.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@inb/oeb-widgets-graphs@1.3.2/oeb-widgets-graphs.umd.js"></script>
 ```
 
 ## Plot types
@@ -153,14 +160,16 @@ Samples: [default](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo
 
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/barplot.html)
 
-<img width="320" height="240" alt="Bar plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/barplot-preview.gif" />
+<img width="320" height="240" alt="Bar plot example" src="./public/barplot-preview.gif" />
 
 ### Scatter plot
 
 Compares participants on two metrics. Available classifications include square
 quartiles, diagonal quartiles based on distance from the optimal corner, and
 K-means clustering. The view selector shows the active axis range; changing
-views preserves the selected participants.
+views preserves the selected participants. Classification and the Optimal view
+require `visualization.optimization` to define an optimal corner. If it is
+missing, those options are disabled and explain why on hover.
 At least one participant must remain visible; K-means needs at least four
 participants. A message explains when a selection reaches the limit.
 On narrow screens or in narrow containers, the classification table moves
@@ -170,11 +179,12 @@ Samples: [top-right](https://github.com/inab/oeb-widgets-graphs/blob/main/src/de
 [top-left](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT_TOP_LEFT.json),
 [bottom-right](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT_BOTTOM_RIGHT.json),
 [bottom-left](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT_BOTTOM_LEFT.json),
-[negative values](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT_NEGATIVE.json).
+[negative values](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT_NEGATIVE.json),
+[no optimal corner](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/SCATTERPLOT_NO_OPTIMIZATION.json).
 
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/scatterplot.html)
 
-<img width="320" height="240" alt="Scatter plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/scatterplot-preview.gif" />
+<img width="320" height="240" alt="Scatter plot example" src="./public/scatterplot-preview.gif" />
 
 ### Box plot
 
@@ -190,7 +200,7 @@ Samples: [minimum](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo
 
 [Live demo](https://inab.github.io/oeb-widgets-graphs/_examples/boxplot.html)
 
-<img width="320" height="240" alt="Box plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/boxplot-preview.gif" />
+<img width="320" height="240" alt="Box plot example" src="./public/boxplot-preview.gif" />
 
 ### Radar plot
 
@@ -219,7 +229,7 @@ Samples: [standard](https://github.com/inab/oeb-widgets-graphs/blob/main/src/dem
 
 **Standard radar**
 
-<img width="320" height="240" alt="Standard radar plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/docs/docs/assets/videos/radarplot-standard.gif" />
+<img width="320" height="240" alt="Standard radar plot example" src="./public/radarplot-standard.gif" />
 
 ### Line plot
 
@@ -250,12 +260,11 @@ The interquartile-range table instead pools all participant points on each axis.
 Example data: [ROC](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/LINEPLOT.json),
 [precision-recall](https://github.com/inab/oeb-widgets-graphs/blob/main/src/demo/files/LINEPLOT_PRECISION_RECALL.json)
 
-<img width="320" height="240"  alt="Line plot example" src="https://raw.githubusercontent.com/inab/oeb-widgets-graphs/7273b81f3b5aa8395aeff8d9decaa85341165ef9/docs/assets/videos/lineplot-preview.gif" />
+<img width="320" height="240"  alt="Line plot example" src="./public/lineplot-preview.gif" />
 
 ## Technical plots
 
-The **Technical plots** tab in `npm run dev` uses synthetic values, not the
-measurements in the
+The technical plot examples use synthetic values, not the measurements in the
 [technical-metrics mapping spreadsheet](https://docs.google.com/spreadsheets/d/1EeeKs3kOX0G0Xedxuu6kp9YFeAJzOyXpN2ZhRIiwCEE/edit?gid=996761434#gid=996761434).
 Technical plots use the same `<widget-element>` interface described in
 [Usage](#usage):
@@ -270,8 +279,8 @@ These examples describe the current build; an older published package may not
 include the technical bar widget types yet. The combined dashboard is demo-only;
 standalone widgets manage participant selection independently.
 
-To explore all three demo views, run `npm run dev`, open the local URL printed
-by Vite, select **Technical plots**, and choose a view using the chips.
+To explore all three demo views, select **Technical plots** in the local demo
+and choose a view using the chips.
 The standalone examples are also available on GitHub Pages:
 [radar](https://inab.github.io/oeb-widgets-graphs/_examples/technical-radarplot.html),
 [aggregated bars](https://inab.github.io/oeb-widgets-graphs/_examples/aggregated-barplot.html),

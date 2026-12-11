@@ -18,11 +18,16 @@ samples:
   - label: Negative values
     file: SCATTERPLOT_NEGATIVE.json
     description: Points appear on both sides of zero.
+  - label: No optimal corner
+    file: SCATTERPLOT_NO_OPTIMIZATION.json
+    description: Classification and Optimal view are unavailable without an optimal corner.
 ---
 
 Compare participants on two metrics. The classification menu offers square
 quartiles, diagonal quartiles and K-means clustering. The optimal corner is
 determined by the metrics' optimization directions.
+When the dataset does not define an optimal corner, classification and the
+Optimal view are disabled; hover over either control for an explanation.
 
 Select a participant in the legend or classification table to show or hide
 it. At least one participant must stay visible; K-means requires four.
